@@ -1,0 +1,27 @@
+Djordje Andjelkovic is a "no", /sen level candidate/
+
+Event bus:
+
+Didn't solve what was asked. Implemented a class template that can send only one type of event (very simple problem to solve). What was required is to implement a class (not a template) that can handle different event types (the actual purpose of the exercise).
+
+
+Order book:
+
+Critical: 8.5/13 = 65%
+Warning: 1.5/12.5 = 12%
+Bonus: 0
+Suggestions: -1
+
+
+Critical:
+
+Didn't use enable_shared_from_this, instead kept the pointer to the client as a local variable in main(). I gave a full point since he noticed the lifetime problem
+Didn't mention using the 'type' field when processing messages, or that a snapshot can come in in-between updates. I gave full 2 points since he noticed that the code always assumes incremental updates
+
+
+Suggestions:
+
+Create io_context as a local variable in main(), but didn't explain how to access it in signalHandler
+Suggested a "more readable" but incorrect implementation of this line int px_cmp = (side == Side::Buy) ? pxCmp(lvl.px, px) : pxCmp(px, lvl.px);  using two lines of code instead. The suggestion is incorrect and will produce different results
+Hold the book member in the Bookbuilder by reference instead of raw pointer
+

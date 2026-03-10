@@ -1,0 +1,55 @@
+From 94b737a25cd10a47287ff7c6761ee733ccc9473b Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:03:03 +0100
+Subject: [PATCH 25/49] Misleading name shuffleLevels. Should be shiftLevels
+
+---
+ src/book.hpp              | 6 +++---
+ src/bybit/bookbuilder.cpp | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 0f76f18..8e53b4b 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -50,21 +50,21 @@ public:
+ 
+     void deleteLevel(Side side, size_t lvlIdx)
+     {
+-        shuffleLevels(side, lvlIdx + 1, lvlIdx, depth() - lvlIdx - 1);
++        shiftLevels(side, lvlIdx + 1, lvlIdx, depth() - lvlIdx - 1);
+         auto& last_level = side == Buy ? bidLevelsArr[depth() - 1] : askLevelsArr[depth() - 1];
+         last_level.clear();
+     }
+ 
+     void insertLevel(Side side, size_t lvlIdx, double px, double amt)
+     {
+-        shuffleLevels(side, lvlIdx, lvlIdx + 1, depth() - lvlIdx - 1);
++        shiftLevels(side, lvlIdx, lvlIdx + 1, depth() - lvlIdx - 1);
+         auto& lvl = side == Buy ? bidLevelsArr[lvlIdx] : askLevelsArr[lvlIdx];
+         lvl.px = px;
+         lvl.amt = amt;
+     }
+ 
+ private:
+-    void shuffleLevels(Side side, size_t fromIdx, size_t toIdx, size_t count) {
++    void shiftLevels(Side side, size_t fromIdx, size_t toIdx, size_t count) {
+         if (count == 0) [[unlikely]] {
+             return;
+         }
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index e8e29e2..90fa14a 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -27,7 +27,7 @@ void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
+         // +1 if existing level better than 'px', 0 if same, -1 if existing level is worse than 'px'
+         int px_cmp = (side == Side::Buy) ? pxCmp(lvl.px, px) : pxCmp(px, lvl.px);
+ 
+-        if (px_cmp == 0) { // existing level is at price 'px'; shuffle the rest of the book up (and clear out last level)
++        if (px_cmp == 0) { // existing level is at price 'px'; shift the rest of the book up (and clear out last level)
+             lvl.px = px;
+             lvl.amt = amt;
+             if (remove) {
+-- 
+2.48.1.windows.1
+

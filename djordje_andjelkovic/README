@@ -1,0 +1,42 @@
+This project implements a type-safe event bus system following the publisher–subscriber (observer) pattern.
+It provides two independent classes:
+
+SyncEventBus<T> — synchronous, blocking event delivery
+
+AsyncEventBus<T> — asynchronous event delivery with manual dispatch
+
+Both classes allow events to be published without knowing who subscribed, and subscribers to receive events without knowing who published them.
+
+Compile-time validation of callback signatures using C++20 concepts.
+
+The library reports misconfiguration at compile time and at subscription time for sync bus.
+
+SyncEventBus runs single-threaded.
+AsyncEventBus safely queues and dispatches across threads. 
+We need to manually call dispatch or if needed a simple automated approach with threads is also possible:
+
+```
+void workerLoop() {
+        std::unique_lock lock(mutex_);
+        while (!done_) {
+            cv_.wait(lock, [&]{ return done_ || !queue_.empty(); });
+            if (done_) break;
+            lock.unlock();
+            dispatch(); // reuse same dispatch
+            lock.lock();
+        }
+    }
+```
+Where a custom made constructor and deconstructor would also be needed.
+
+For Link-time error handlign we would need propbably to define all event classes to use missing symbols.
+
+
+In this implementation, each event type uses its own bus instance.
+This design was chosen deliberately to ensure compile-time safety, zero runtime type lookups, and predictable performance.
+A single global bus could support multiple event types through a std::unordered_map<std::type_index, ...>, but that would introduce overhead and would need more complex type guarantees.
+For a system emphasizing reliability, low latency and modularity maintaining a dedicated bus per event type would be my approach.
+
+
+The project is built & run with:
+./build.sh

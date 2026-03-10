@@ -1,0 +1,32 @@
+From 9f7a890c5fa1557ed906fe7df8e8db7a0c93c496 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:40:20 +0100
+Subject: [PATCH 31/49] if statements should have braces
+
+---
+ src/bybit/client.cpp | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index bc5a4ca..ab7c51f 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -167,10 +167,13 @@ void Client::on_close(beast::error_code ec)
+ void Client::handleMessage(std::string_view message)
+ {
+     auto js = json::parse(message);
+-    if (!js.contains("topic"))
++    if (!js.contains("topic")) {
+         return;
+-    if (js["topic"] != topic_)
++    }
++
++    if (js["topic"] != topic_) {
+         return;
++    }
+ 
+     for (auto& kv: js["data"]["a"]) {
+         double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+-- 
+2.48.1.windows.1
+

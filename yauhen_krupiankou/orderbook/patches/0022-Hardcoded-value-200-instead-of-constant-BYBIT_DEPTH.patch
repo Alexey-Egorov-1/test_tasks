@@ -1,0 +1,56 @@
+From dd5236586a6de5a813288560d600140bbaca36b6 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 01:15:37 +0100
+Subject: [PATCH 22/49] Hardcoded value 200 instead of constant BYBIT_DEPTH
+
+---
+ src/bybit/bookbuilder.cpp | 2 +-
+ src/bybit/bookbuilder.hpp | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index e3a2ecf..e8e29e2 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -4,7 +4,7 @@
+ 
+ namespace bybit {
+ 
+-Bookbuilder::Bookbuilder(Book<200>* _book): book(_book)
++Bookbuilder::Bookbuilder(Book<BYBIT_DEPTH>* _book): book(_book)
+ {
+ }
+ 
+diff --git a/src/bybit/bookbuilder.hpp b/src/bybit/bookbuilder.hpp
+index 539befd..a0d134c 100644
+--- a/src/bybit/bookbuilder.hpp
++++ b/src/bybit/bookbuilder.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include "book.hpp"
++#include "constants.hpp"
+ 
+ namespace bybit {
+ 
+@@ -12,7 +13,7 @@ namespace bybit {
+  */
+ class Bookbuilder {
+ public:
+-    Bookbuilder(Book<200>* _book);
++    Bookbuilder(Book<BYBIT_DEPTH>* _book);
+ 
+     void clear();
+     void applyDelta(Side side, double px, double amt, bool remove);
+@@ -29,7 +30,7 @@ private:
+         }
+     }
+ 
+-    Book<200>* book;
++    Book<BYBIT_DEPTH>* book;
+ };
+ 
+ } // namespace bybit
+-- 
+2.48.1.windows.1
+

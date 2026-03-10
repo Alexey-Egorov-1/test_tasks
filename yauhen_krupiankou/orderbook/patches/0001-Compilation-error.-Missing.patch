@@ -1,0 +1,25 @@
+From 015eb9b184c3346039a80536fd28790e5a903b88 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 15:56:44 +0100
+Subject: [PATCH 01/49] Compilation error. Missing ;
+
+---
+ src/book.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 434a429..4f4dc10 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -5,7 +5,7 @@
+ enum Side {
+     Buy = 0,
+     Sell = 1
+-}
++};
+ 
+ struct PriceLevel {
+     double px;
+-- 
+2.48.1.windows.1
+

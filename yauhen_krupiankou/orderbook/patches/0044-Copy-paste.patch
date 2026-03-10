@@ -1,0 +1,28 @@
+From 5c5585720d31dda23d40005256456811717e6bb1 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 14:58:42 +0100
+Subject: [PATCH 44/49] Copy-paste
+
+---
+ src/bybit/client.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index ae2bb43..6e7c763 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -199,8 +199,9 @@ bool Client::handleMessage(std::string_view message)
+         builder_.applyDelta(Side::Buy, px, amt, amt == 0);
+     }
+ 
+-    std::print("{} ({}) | {} ({})\n", book_.level(Side::Buy, 0).px, book_.level(Side::Buy, 0).amt,
+-            book_.level(Side::Sell, 0).px, book_.level(Side::Sell, 0).amt);
++    const PriceLevel bestBid = book_.level(Side::Buy, 0);
++    const PriceLevel bestAsk = book_.level(Side::Sell, 0);
++    std::print("{} ({}) | {} ({})\n", bestBid.px, bestBid.amt, bestAsk.px, bestAsk.amt);
+ 
+     return true;
+ }
+-- 
+2.48.1.windows.1
+

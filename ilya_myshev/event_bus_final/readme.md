@@ -1,0 +1,4 @@
+We expect that subscribe-unsubscribe is not so often used operation and std::size_t is enough to store subscriber ID during the application run cycle.
+In this example were not implemented priorities and events filtering.
+EventBusAsync::dispatch function handles only one event (if exists) per call to make execution more predictable and to manage stop loop condition from dispatch function caller. The bad side of such approach is overhead of dispatch function calling.
+In addition was implemented EventBusMultithreadAsync. This is async event bus with watcher that creates specified number of threads to handle notifications. Multi-threaded observer can also be implemented basing on EventBusAsync::dispatch, but there will be more overhead.

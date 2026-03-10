@@ -1,0 +1,34 @@
+Kirill is Yes
+The candidate is clear in communication but sometimes gets a bit irritated when cannot answer the questions.
+He had experience in blockchain, then in the order system of Wildberries.
+Currently, he is working in BNP Paribas. He isn’t actively seeking for positions, considers rather passively.
+What he doesn’t like about the current workplace is a lot of bureaucracy, a lot of permissions are needed for everything.
+What he mentioned about his experience is that they don’t use exceptions at his current workplace (C style processing).
+he also mentioned SPSC queue between processes based on memory mappings as one of achievements he is proud of at his current workplace.
+
+
+
+Answered:
+
+Virtual function internals and complexity
+Complexity of std::map and std::unordered_map
+Internals of std::unordered_map
+Why do we need virtual destruction for polymorphic class
+Docker - when he was a Go developer, everything was in docker, knows how it works internally
+The task on multihreading
+Synchronous/asynchronous logging and what is the benefit of the asynchronous one # didn’t answer about the motivation of separaton into two buffers clearly
+Data transmission from md-gateway to multiple strategies - proposed to use SHM memory, understood the task, proposed to use std::atomic but didn’t come up with seq lock solution
+
+
+
+
+Not answered:
+
+Levels of exception safety # didn’t know about the levels
+Copy and move in reallocation # didn’t know about that
+std::function internals (implementation of type erasure)
+
+
+He didn’t answer all the questions but definitely has some understanding of the industry.
+I would propose to give him event bus + order book test task
+

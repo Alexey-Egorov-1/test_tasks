@@ -1,0 +1,2 @@
+/opt/rh/gcc-toolset-14/root/usr/bin/ar qc libEventBusLib.a CMakeFiles/EventBusLib.dir/src/EventBusAsync.cpp.o CMakeFiles/EventBusLib.dir/src/EventBusLib.cpp.o CMakeFiles/EventBusLib.dir/src/Subscription.cpp.o
+/opt/rh/gcc-toolset-14/root/usr/bin/ranlib libEventBusLib.a

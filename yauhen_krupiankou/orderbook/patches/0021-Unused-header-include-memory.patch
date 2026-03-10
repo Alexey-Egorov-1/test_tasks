@@ -1,0 +1,24 @@
+From 0d63040c881922f0ed453a2f78a472c6a7f73a8c Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 01:03:37 +0100
+Subject: [PATCH 21/49] Unused header #include <memory>
+
+---
+ src/bybit/client.cpp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index b262278..bc5a4ca 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -4,7 +4,6 @@
+ 
+ #include <cstdlib>
+ #include <iostream>
+-#include <memory>
+ #include <string>
+ #include <format>
+ #include <print>
+-- 
+2.48.1.windows.1
+

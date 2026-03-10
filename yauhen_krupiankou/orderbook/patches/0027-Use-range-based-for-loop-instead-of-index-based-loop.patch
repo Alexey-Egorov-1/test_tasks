@@ -1,0 +1,32 @@
+From c790781a8c151f3a4b3e9c6216fca34f350157de Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:06:44 +0100
+Subject: [PATCH 27/49] Use range-based for loop instead of index-based loop
+
+---
+ src/book.hpp | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 1d1265d..bbda139 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -32,9 +32,12 @@ class Book {
+ public:
+     constexpr void clear()
+     {
+-        for (size_t d = 0; d < depth(); ++d) {
+-            bidLevelsArr[d].clear();
+-            askLevelsArr[d].clear();
++        for (auto& level : bidLevelsArr) {
++            level.clear();
++        }
++
++        for (auto& level : askLevelsArr) {
++            level.clear();
+         }
+     }
+ 
+-- 
+2.48.1.windows.1
+

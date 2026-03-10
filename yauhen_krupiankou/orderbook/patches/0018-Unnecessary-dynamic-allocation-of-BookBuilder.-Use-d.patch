@@ -1,0 +1,74 @@
+From c0b36dcb56c02fe83ee48cd5b6e71fa63d17ab84 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 23:01:33 +0100
+Subject: [PATCH 18/49] Unnecessary dynamic allocation of BookBuilder. Use
+ direct member or std::unique_ptr
+
+---
+ src/bybit/client.cpp | 13 ++++---------
+ src/bybit/client.hpp |  3 +--
+ 2 files changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 39d4d7a..b262278 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -18,16 +18,11 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+     ws_(net::make_strand(ioc), ctx),
+     on_done_(std::move(on_done)),
+     ping_timer_(net::make_strand(ioc), boost::asio::chrono::minutes(1)),
+-    num_messages_(messages)
++    num_messages_(messages),
++    builder_(&book_)
+ {
+     topic_ = std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH);
+     subscribe_msg_ = std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_);
+-    builder_ = new Bookbuilder(&book_);
+-}
+-
+-Client::~Client()
+-{
+-    delete builder_;
+ }
+ 
+ void Client::run()
+@@ -181,13 +176,13 @@ void Client::handleMessage(std::string_view message)
+     for (auto& kv: js["data"]["a"]) {
+         double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_->applyDelta(Side::Buy, px, amt, amt == 0);
++        builder_.applyDelta(Side::Buy, px, amt, amt == 0);
+     }
+ 
+     for (auto& kv: js["data"]["b"]) {
+         double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_->applyDelta(Side::Sell, px, amt, amt == 0);
++        builder_.applyDelta(Side::Sell, px, amt, amt == 0);
+     }
+ 
+     std::print("{} ({}) | {} ({})\n", book_.level(Side::Buy, 0).px, book_.level(Side::Buy, 0).amt,
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index 58dbc64..ea9ed53 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -24,7 +24,6 @@ namespace ip = boost::asio::ip;
+ class Client : public std::enable_shared_from_this<Client> {
+ public:
+     Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_only_function<void()> on_done);
+-    ~Client();
+ 
+     void run();
+ 
+@@ -52,7 +51,7 @@ private:
+     int num_messages_;
+ 
+     Book<BYBIT_DEPTH> book_;
+-    Bookbuilder* builder_;
++    Bookbuilder builder_;
+ };
+ 
+ } // namespace bybit
+-- 
+2.48.1.windows.1
+

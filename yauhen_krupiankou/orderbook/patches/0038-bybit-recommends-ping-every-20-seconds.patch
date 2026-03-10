@@ -1,0 +1,25 @@
+From bdf2d7b39857a102ffcbab70b3138d96c10e50b5 Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sun, 14 Dec 2025 13:44:58 +0100
+Subject: [PATCH 38/49] bybit recommends ping every 20 seconds
+
+---
+ src/bybit/client.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 1ed347d..4109e91 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -16,7 +16,7 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+     resolver_(net::make_strand(ioc)),
+     ws_(net::make_strand(ioc), ctx),
+     on_done_(std::move(on_done)),
+-    ping_timer_(net::make_strand(ioc), boost::asio::chrono::minutes(1)),
++    ping_timer_(net::make_strand(ioc), boost::asio::chrono::seconds(20)),
+     num_messages_(messages),
+     builder_(&book_)
+ {
+-- 
+2.48.1.windows.1
+

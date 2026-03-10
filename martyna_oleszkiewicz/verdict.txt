@@ -1,0 +1,34 @@
+Martyna is No /mid/sen level candidate/
+Summary:
+
+Very well designed, senior-level solution, very "modern C++"-ish
+Correct mid-level+ multithreaded implementation
+Mid-level+ code, should be more pedantic using C++ keywords
+
+
+Event Bus
+Good:
+
+Very nicely designed solution - correct, simple and straightforward. Implemented the most obvious kind of type erasure to solve the problem, mentions type erasure in her explanation of the solution, so she knows what it is. Addressed all the requirements of the assignment. Usability of the implemented classes is the way it is supposed to be.
+Implemented very elegant solution to unsubscribe from the events (wasn't even required). Great design choice (not sure if intentional or by accident): uses a vector and not a map to store subscribers and performs linear lookup to unsubscribe, which is the right thing to do in this scenario.
+Good double-buffered solution for asynchronous event dispatching, properly and efficiently synchronized (could've managed allocations more efficiently)
+Uses std::type_index, std::type_info and typeid correctly
+Uses std::move correctly, lambdas correctly and appropriately
+Uses aggregate initialization, C++ type casting (no C-style casts)
+All and only the necessary headers are included
+Could be better:
+
+Not using namespaces, not using explicit on constructors
+Could've used emplace_back into vector instead of push_back
+Should've pre-allocated the event queue on dispatch (or reused it), otherwise will cause reallocations under heavy event load
+EventBusAsync is implemented head-on, could've been done much better using type erasure
+Asynchronous dispatch() needs better ergonomics - must be used in a busy loop the way it is implemented right now
+Asynchronous dispatch() does not provide the basic exception safety guarantees if any of the callbacks throws
+Bad:
+
+Dangerous object lifetime interaction: `Subscription` may outlive `EventBus`, which it unconditionally uses in it's destructor
+
+
+Order Book:
+
+Hmmm. Only mentioned two issues, and provided two suggestions. Not sure what to make of it.

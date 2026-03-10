@@ -1,0 +1,44 @@
+Ilia Myshev is a "no" /mid level candidate/
+
+very bad Order Book results, didn't find many critical logic errors. Event Bus solution is very nice, I really liked it, but assumming it was done using AI (very high probability) and some questionable design decisions, I think that the positive of the Event Bus solution doesn't overpower the negative of the Order Book.
+
+Event Bus:
+
+Very similar implementation to Martyna's, they both used the same AI model (I suggested that Martyna didn't use AI, I take that back). Some code looks like exact copy-paste. I'm fine with that, if they can create code like this for me, I don't mind if they use AI.
+
+Good:
+
+Very well designed, all requirements are implemented as requested and more
+Very well implemented type erasure to hold type-specific callbacks
+Efficient multithreaded implementation (could be better), locks mutex for a very short duration
+Really nice solution for handling callback exceptions and a way to customize the error handler
+Implemented additional approach to process events in a thread pool
+Implemented a way to unsubscribe
+Shares reusable subscription implementation
+Uses namespaces, aggregate initializations, lambdas, std::move
+
+
+Could be better:
+
+The way multithreaded dispatch is designed (both the external thread and the thread pool solution) is not the best way to go about this. If presented with a real-world production system, neither approach will be very usable
+Base class EventBusBase has virtual destructor even though it's not a polymorphic class. Can be argued both way, I'd appreciate a comment explaining the decision
+Async implementation can be more efficient by using a "double-buffered" approach
+Async implementation could benefit from type erasure as well instead of passing type_index through the queue
+Uses unordered_map of unordered_maps, which is not efficient in this case
+Missing override specifier on overridden functions, missing const specifier on member functions, missing mutable on non-logical-state members
+
+
+Bad:
+
+Readme explains how dispatch() works, but this is not what it actually does
+
+
+Order Book:
+
+Critical: 6/13   (46%)
+Warning:  2/12.5 (16%)
+Bonus:    7/7    (100%)
+
+
+Ilia missed some problems which are obvious if you just try to open and build the project (like missing OpenSSL dependency). Apparently he didn't even open try to build the solution or run it through a linter. He found some non-obvious problems (no TLS certificate checks) but missed really simple ones (unescaped braces). Ilia made 11 additional valid comments, some pretty significant, and one problem that he got wrong, there is no problem in the code in that place. Overall Ilya didn't find many significant logic errors (like switched bid and ask, incorrect/infinite loop, invalid NaN comparison and more).
+

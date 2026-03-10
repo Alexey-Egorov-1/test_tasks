@@ -1,0 +1,22 @@
+Arseny is Strong No, /mid level candidate/
+
+Event bus:
+His own code compiles, the program doesn't fail.
+In the asynchronous solution, the candidate uses a cyclic buffer.
+
+Advantages:
+
+Disadvantages:
+
+The candidate didn't provide any build system
+The candidate didn't understand that task. He provided a simple solution where EventType is explicitly set in template parameters
+What is even worse, the candidate introduced max_subscribers , so that subscribers are stored in std::array are their number is limited
+No way to unsubscribe
+Exceptions thrown from callbacks aren't handled. Moreover, the candidate marked publish() as noexcept . It will lead to std::terminate in case of exception
+The solution is not thread safe
+In the async solution, the queue is also limited in size
+
+
+Order book:
+The candidate didn't get the minimum score in the last section, so I don't want to spend time on order book
+

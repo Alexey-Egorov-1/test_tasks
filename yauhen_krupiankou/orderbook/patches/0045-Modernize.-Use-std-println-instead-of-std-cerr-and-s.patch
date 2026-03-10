@@ -1,0 +1,52 @@
+From f9899ccacaf0f2cc117b6c629f6dc00c1f62fa33 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 15:02:32 +0100
+Subject: [PATCH 45/49] Modernize. Use std::println instead of std::cerr and
+ std::print
+
+---
+ src/bybit/client.cpp | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 6e7c763..b538210 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -3,7 +3,6 @@
+ #include <nlohmann/json.hpp>
+ 
+ #include <cstdlib>
+-#include <iostream>
+ #include <string>
+ #include <format>
+ #include <print>
+@@ -29,7 +28,7 @@ void Client::run()
+ {
+     if (!SSL_set_tlsext_host_name(ws_.next_layer().native_handle(), BYBIT_HOST.data())) {
+         const beast::error_code ec{static_cast<int>(::ERR_get_error()), net::error::get_ssl_category()};
+-        std::cerr << ec.message() << "\n";
++        std::println(stderr, "{}", ec.message());
+         return;
+     }
+ 
+@@ -42,7 +41,7 @@ void Client::run()
+ 
+ void Client::on_error(beast::error_code ec, char const* what)
+ {
+-    std::cerr << what << ": " << ec.message() << "\n";
++    std::println(stderr, "{}: {}", what, ec.message());
+ }
+ 
+ void Client::on_resolve(beast::error_code ec, ip::tcp::resolver::results_type results)
+@@ -201,7 +200,7 @@ bool Client::handleMessage(std::string_view message)
+ 
+     const PriceLevel bestBid = book_.level(Side::Buy, 0);
+     const PriceLevel bestAsk = book_.level(Side::Sell, 0);
+-    std::print("{} ({}) | {} ({})\n", bestBid.px, bestBid.amt, bestAsk.px, bestAsk.amt);
++    std::println("{} ({}) | {} ({})", bestBid.px, bestBid.amt, bestAsk.px, bestAsk.amt);
+ 
+     return true;
+ }
+-- 
+2.48.1.windows.1
+

@@ -1,0 +1,7 @@
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/EqvilentEventBus.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/edit_cache.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/rebuild_cache.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/list_install_components.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/install.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/install/local.dir
+/home/developer/Eqvilent/test-tasks/malvin_stefan/eqvilent_event_bus/build/CMakeFiles/install/strip.dir

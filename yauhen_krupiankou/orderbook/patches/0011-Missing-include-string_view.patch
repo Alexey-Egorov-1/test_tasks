@@ -1,0 +1,24 @@
+From dbd5368f0732a94480a5e94a28cf05a890a166c5 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 17:40:29 +0100
+Subject: [PATCH 11/49] Missing #include <string_view>
+
+---
+ src/bybit/constants.hpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/bybit/constants.hpp b/src/bybit/constants.hpp
+index 6f73ff5..20e5cce 100644
+--- a/src/bybit/constants.hpp
++++ b/src/bybit/constants.hpp
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <string_view>
++
+ constexpr const char * const BYBIT_HOST = "stream.bybit.com";
+ constexpr const char * const BYBIT_PORT = "443";
+ constexpr int BYBIT_DEPTH = 200;
+-- 
+2.48.1.windows.1
+

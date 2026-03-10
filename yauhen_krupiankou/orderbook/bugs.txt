@@ -1,0 +1,226 @@
+orderbook_v3\project\src\book.hpp:8
+    Compilation error. Missing ;
+
+
+orderbook_v3\project\conanfile.txt:4
+orderbook_v3\project\CMakeLists.txt:8
+orderbook_v3\project\src\CMakeLists.txt:8
+    Missing openssl dependency
+
+
+orderbook_v3\project\src\main.cpp:12
+    Wrong main return type. Has to be int
+
+
+orderbook_v3\project\src\bybit\client.cpp:23
+    Wrong format string. Curly braces are not escaped
+
+
+orderbook_v3\project\src\bybit\client.hpp:23
+    Callbacks may be called after Client destruction. Client should inherit std::enable_shared_from_this and use
+    shared_from_this for callbacks.
+
+
+orderbook_v3\project\src\main.cpp:15
+    Unchecked argv access. Check argc before using argv[1]. Also messages should be const and possibly unsigned
+
+
+orderbook_v3\project\src\main.cpp:14
+    Manual signal handler registration. Use asio::signal_set
+
+
+orderbook_v3\project\src\main.cpp:5
+    Global io_context. Should be local to main
+
+
+orderbook_v3\project\src\bybit\bookbuilder.cpp:20
+	Infinite loop. idx >= 0 is always true for unsigned idx
+
+
+orderbook_v3\project\src\CMakeLists.txt:1
+    GLOB_RECURSE is discouraged. List source files explicitly
+
+
+orderbook_v3\project\src\bybit\constants.hpp:2
+    Missing #include <string_view>
+
+
+orderbook_v3\project\src\bybit\constants.hpp:3
+orderbook_v3\project\src\bybit\constants.hpp:4
+    Inconsistent use of string literals. Use std::string_view for all constants
+
+
+orderbook_v3\project\src\bybit\client.hpp:19
+    using namespace boost::asio::ip in global namespace is discouraged
+
+
+orderbook_v3\project\src\bybit\client.hpp:15
+    Unused namespace alias http
+
+
+orderbook_v3\project\src\bybit\client.hpp:14
+    Global namespace pollution. Move using-s inside namespace
+
+
+orderbook_v3\project\src\bybit\client.hpp:42
+    Passing std::string by value through multiple levels of function calls is inefficient. Use const std::string&,
+    std::string_view, or std::move instead
+
+orderbook_v3\project\src\bybit\client.hpp:44
+    Redundant private access specifier
+
+
+orderbook_v3\project\src\bybit\client.hpp:54
+    Unnecessary dynamic allocation of BookBuilder. Use direct member or std::unique_ptr
+
+
+orderbook_v3\project\src\book.hpp:37
+    Loop index variable 'd' should be of type 'size_t' instead of 'int'
+
+
+orderbook_v3\project\src\bybit\bookbuilder.cpp:18
+    insertIdx should be size_t instead of int
+
+
+orderbook_v3\project\src\bybit\client.cpp:7
+    Unused header #include <memory>
+
+
+orderbook_v3\project\src\bybit\bookbuilder.hpp:15
+orderbook_v3\project\src\bybit\bookbuilder.hpp:32
+orderbook_v3\project\src\bybit\bookbuilder.cpp:7
+    Hardcoded value 200 instead of constant BYBIT_DEPTH
+
+
+orderbook_v3\project\src\book.hpp:26
+    NaN is never equal to itself. Use std::isnan() or std::optional<double> for px validation
+
+
+orderbook_v3\project\src\book.hpp:14
+    Unnecessary constructor. Use default member initializers instead
+
+
+orderbook_v3\project\src\book.hpp:69
+    Misleading name shuffleLevels. Should be shiftLevels
+
+
+orderbook_v3\project\src\book.hpp:74
+    Unnecessary cast and pointer arithmetic. Use array indexing
+
+
+orderbook_v3\project\src\book.hpp:37
+    Use range-based for loop instead of index-based loop
+
+
+orderbook_v3\project\src\book.hpp:56
+orderbook_v3\project\src\book.hpp:63
+    Copy-pasted Book::level() body. Use the member function instead
+
+
+orderbook_v3\project\src\book.hpp:5
+    Side has to be enum class
+
+
+orderbook_v3\project\src\book.hpp:1
+    Missing #pragma once
+
+
+orderbook_v3\project\src\bybit\client.cpp:172
+orderbook_v3\project\src\bybit\client.cpp:175
+    if statements should have braces
+
+
+orderbook_v3\project\src\bybit\client.cpp:181
+orderbook_v3\project\src\bybit\client.cpp:187
+    Buy and Sell swapped
+
+
+orderbook_v3\project\src\bybit\client.cpp
+    return /*void expr*/; looks confusing. Just use return
+
+
+orderbook_v3\project\src\bybit\client.cpp:147
+    buffer_ is not cleared after message extraction. Call buffer_.consume() to remove processed bytes
+
+
+orderbook_v3\project\src\book.hpp:75
+    Add static_assert to ensure PriceLevel is trivially copyable
+
+
+orderbook_v3\project\src\bybit\bookbuilder.cpp:26
+orderbook_v3\project\src\bybit\client.cpp:35
+orderbook_v3\project\src\bybit\client.cpp:147
+orderbook_v3\project\src\bybit\client.cpp:179
+orderbook_v3\project\src\bybit\client.cpp:180
+orderbook_v3\project\src\bybit\client.cpp:185
+orderbook_v3\project\src\bybit\client.cpp:186
+    Local variable can be const
+
+
+orderbook_v3\project\src\bybit\bookbuilder.hpp:15
+    Single argument constructor should be marked explicit
+
+
+orderbook_v3\project\src\bybit\client.cpp:19
+    bybit recommends ping every 20 seconds
+
+
+orderbook_v3\project\src\bybit\client.cpp:22
+    Class members should be initialized in member initializer list
+
+
+orderbook_v3\project\src\bybit\client.cpp:125
+    Subscribe message is sent instead of ping
+
+
+orderbook_v3\project\src\bybit\client.cpp:136
+    Ping timer is not reset after first ping
+
+
+orderbook_v3\project\src\bybit\client.cpp:132
+    Confusing UX. Ping reports operation_aborted error even on successful shutdown
+
+
+orderbook_v3\project\src\bybit\client.cpp:151
+    num_messages_ is decremented after reading any message, including non-data messages
+
+
+orderbook_v3\project\src\bybit\client.cpp:190
+    Copy-paste
+
+
+orderbook_v3\project\src\bybit\client.cpp:36
+orderbook_v3\project\src\bybit\client.cpp:49
+orderbook_v3\project\src\bybit\client.cpp:190
+    Modernize. Use std::println instead of std::cerr and std::print
+
+
+orderbook_v3\project\src\bybit\bookbuilder.cpp:26
+    Modernize. Use spaceship operator instead of custom pxCmp function
+
+
+orderbook_v3\project\src\bybit\client.cpp:181
+orderbook_v3\project\src\bybit\client.cpp:187
+    Decision to remove levels with 0 amount looks like implementation detail of BookBuilder. Move it there
+
+
+orderbook_v3\project\src\bybit\bookbuilder.cpp:16
+    Bookbuilder::applyDelta is inefficient and overengineered. For maintaining sorted order use std::lower_bound
+
+
+orderbook_v3\project\src\bybit\client.cpp:65
+orderbook_v3\project\src\bybit\client.cpp:104
+orderbook_v3\project\src\bybit\client.cpp:130
+orderbook_v3\project\src\bybit\client.cpp:143
+    Annotate unused parameters with [[maybe_unused]] attribute or comment to avoid compiler warnings
+
+
+<everywhere>
+    Inconsistent identifiers naming style. Some identifiers use camelCase, some use snake_case. Some private members
+    have trailing underscore, some don't. Use consistent naming style throughout the project.
+
+
+<everywhere>
+    Unsafe double comparisons. A bad practice in general, but here we don't calculate floats, only parse them from
+    strings and compare, so everything should be fine. Still, it'd be better to consider using fixed point or
+    epsilon-based comparisons for safety

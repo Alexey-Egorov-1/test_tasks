@@ -1,0 +1,30 @@
+From 9562887457fceeebcf3b2b0b7ba562f04b329f88 Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Fri, 12 Dec 2025 17:26:49 +0100
+Subject: [PATCH 10/49] GLOB_RECURSE is discouraged. List source files
+ explicitly
+
+---
+ src/CMakeLists.txt | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 0e996a4..d78a063 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1,6 +1,9 @@
+-file(GLOB_RECURSE SRC *.cpp)
+-
+-add_executable(${PROJECT_NAME} ${SRC})
++add_executable(
++    ${PROJECT_NAME}
++    "main.cpp"
++    "bybit/bookbuilder.cpp"
++    "bybit/client.cpp"
++)
+ 
+ target_link_libraries(${PROJECT_NAME}
+     boost::boost
+-- 
+2.48.1.windows.1
+

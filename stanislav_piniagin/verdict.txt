@@ -1,0 +1,37 @@
+Stanislav is Yes, /mid level candidate/
+EventBus: same feedback, the project doesn't compile for me. But I looked at the code and could assess it that way:
+Good:
+
+As Viktor mentioned, many tests covering all aspects of the library
+Very competent cross platform CMake
+EventBusSync is implemented correctly in terms of usability - it does what it supposed to do and ergonomics of the interface are correct
+Correctly implemented unsubscription in a pretty interesting way - using weak ptr and self-contained subscription object with type erasure and a creative use of lambda
+Correctly handles multithreaded synchronization is an efficient way: shared locks (read-write) when full locks are not needed, atomics where full sync is not needed, copy-then-process to avoid contention, atomic shared pointer with correct acquire/release semantics
+Correctly and safely implemented type erasure to store subscriber callbacks
+Properly handles errors
+Uses modern C++ features: const noexcept member functions, move semantics (properly noexept move constructors), static_assert , std::is_invocable, structured bindings, std::type_index, std::move where appropriate
+I wish it was better:
+
+At this level it feels like he is an inch away from using concepts and simplifying code even further
+Not so good (all of the below is about EventBusAsync):
+
+EventBusAsync is a miss from the point of view of usability. Feels like Stanislav just gave up and submitted whatever first thing came to his mind
+EventBusAsync::dispatch is per event type. In most cases (except the most simplified demo examples) the dispatcher threads won't know which events need to be dispatched
+Multiple queues make it impossible to dispatch events in the exact arrival order
+Type erasure is implemented in a way that doesn't make much sense. Type information is erased twice. There are obvious ways to make this more type safe, especially that the EventBusSync is implemented so well
+Same optimization tricks with "swap-use-swap-back" as in EventBusSync are not used here, instead all events are copied (or moved if movable)
+It almost feels like EventBusSync and EventBusAsync were implemented by two different people, or at least, for whatever reason, Stanislav put way less effort into EventBusAsync then in EventBusSync
+
+Will post order book review shortly (edited) 
+
+Order book:
+
+Critical: 12/13 (92%) - the only missing comment is about the TLS certificate check
+Warnings: 7/12.5 (56%) - found the more severe ones, didn't comment about naming consistency, enum vs enum class, didn't find some missing includes but noticed others, didn't mention 200 magic value but did complain about others
+Bonus: 7/7/ (100%) - found them all and then some
+
+
+Overall made 74 comments (some are just different aspects of the same problem), out of which 40 are on top of our list of expected issues. Some are pretty serious safety, error handling, and performance improvement suggestions.
+
+Summary: based on both the even bus and the order book assignments I'm very impressed and definitely want to talk to Stanislav
+

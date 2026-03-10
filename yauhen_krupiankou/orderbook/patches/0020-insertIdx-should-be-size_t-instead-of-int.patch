@@ -1,0 +1,25 @@
+From e18b39d03304feb3fbf4accac743ed29836562cb Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 01:00:12 +0100
+Subject: [PATCH 20/49] insertIdx should be size_t instead of int
+
+---
+ src/bybit/bookbuilder.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index ca25f18..e3a2ecf 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -15,7 +15,7 @@ void Bookbuilder::clear()
+ 
+ void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
+ {
+-    int insertIdx = 0;
++    size_t insertIdx = 0;
+ 
+     size_t idx = book->depth();
+     while(idx > 0) {
+-- 
+2.48.1.windows.1
+

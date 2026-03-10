@@ -1,0 +1,16 @@
+Alexander is No, /mid level candidate/
+Advantages:
+
+The candidate understood the test task in a correct way. His class can handle event of any type. To store subscribers of different type, he uses std::any
+The candidate avoids race condition in the event of subscription, publishing, and dispatching in the AsyncEventBus
+Drawbacks:
+
+There is no way how to unsubscribe from an event
+Inefficient publish/dispatch methods. The whole vector with subscribers is copied on each publish event, it can be done in a much more efficient way without mutex
+No tests, no build system is provided
+If one callback throws an exception, the whole event bus is terminated, which is bad
+Doesn't reuse the common functions for Sync and Async event buses
+In general, I feel that the solution is just copied verbatim from claude .
+If he provides a way to build a solution and check the results, I would consider proceeding with him.
+In the current, not ready to proceed
+

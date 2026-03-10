@@ -1,0 +1,6 @@
+Please, check the test task of <candidate name>.
+In the repository, there are test tasks of other candidates. In vedict.txt files, I placed the resuls of how these test tasks were reviewed. Please, use this results to learn and make a verdict about the candidate. There are 2 test tasks: event-bus and bybit_orderbook. The task statements are provided in appropriate folders. Please, use the task statements to understand whether tasks are solved correctly or not. It's also important to check how readable the code is
+
+I also added the results of the interview in interview.txt. I added this file only if I had an inteview before checking the test task. The interview is an independent stage, so, please, don't just get the verdict from the interview. Interview can influence your decision when you are in doubt
+
+What's more, I added information about the position which the candidate want to have in the company in verdict.txt. Please, be less strict to jun/mid candidates and stricter to senior candidates

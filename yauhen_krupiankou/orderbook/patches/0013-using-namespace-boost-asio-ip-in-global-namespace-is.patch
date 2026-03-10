@@ -1,0 +1,69 @@
+From 237db6f6a1a0a7cbc07cec587233f7c20cf8fc61 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 17:51:28 +0100
+Subject: [PATCH 13/49] using namespace boost::asio::ip in global namespace is
+ discouraged
+
+---
+ src/bybit/client.cpp | 4 ++--
+ src/bybit/client.hpp | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index d95d538..727205c 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -50,7 +50,7 @@ void Client::on_error(beast::error_code ec, char const* what)
+     std::cerr << what << ": " << ec.message() << "\n";
+ }
+ 
+-void Client::on_resolve(beast::error_code ec, tcp::resolver::results_type results)
++void Client::on_resolve(beast::error_code ec, ip::tcp::resolver::results_type results)
+ {
+     if (ec) {
+         return on_error(ec, "resolve");
+@@ -63,7 +63,7 @@ void Client::on_resolve(beast::error_code ec, tcp::resolver::results_type result
+                 shared_from_this()));
+ }
+ 
+-void Client::on_connect(beast::error_code ec, tcp::resolver::results_type::endpoint_type ep)
++void Client::on_connect(beast::error_code ec, ip::tcp::resolver::results_type::endpoint_type ep)
+ {
+     if (ec) {
+         return on_error(ec, "connect");
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index 826e235..8c477ca 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -17,7 +17,7 @@ namespace http = beast::http;
+ namespace websocket = beast::websocket;
+ namespace net = boost::asio;
+ namespace ssl = boost::asio::ssl;
+-using namespace boost::asio::ip;
++namespace ip = boost::asio::ip;
+ 
+ namespace bybit {
+ 
+@@ -29,8 +29,8 @@ public:
+     void run();
+ 
+ private:
+-    void on_resolve(beast::error_code ec, tcp::resolver::results_type results);
+-    void on_connect(beast::error_code ec, tcp::resolver::results_type::endpoint_type ep);
++    void on_resolve(beast::error_code ec, ip::tcp::resolver::results_type results);
++    void on_connect(beast::error_code ec, ip::tcp::resolver::results_type::endpoint_type ep);
+     void on_ssl_handshake(beast::error_code ec);
+     void on_handshake(beast::error_code ec);
+     void on_write_subscribe(beast::error_code ec, std::size_t bytes_transferred);
+@@ -43,7 +43,7 @@ private:
+     void handleMessage(std::string message);
+ 
+ private:
+-    tcp::resolver resolver_;
++    ip::tcp::resolver resolver_;
+     websocket::stream<ssl::stream<beast::tcp_stream>> ws_;
+     std::move_only_function<void()> on_done_;
+     boost::asio::steady_timer ping_timer_;
+-- 
+2.48.1.windows.1
+

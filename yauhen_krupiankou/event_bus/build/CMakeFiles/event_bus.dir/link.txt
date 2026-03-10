@@ -1,0 +1,1 @@
+/usr/local/bin/g++-15  -stdlib=libstdc++ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/event_bus.dir/src/main.cpp.o CMakeFiles/event_bus.dir/src/EventBus.cpp.o CMakeFiles/event_bus.dir/src/EventBusAsync.cpp.o -o event_bus

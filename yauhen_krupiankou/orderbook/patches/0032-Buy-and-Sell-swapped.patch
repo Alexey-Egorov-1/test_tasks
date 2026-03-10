@@ -1,0 +1,32 @@
+From 736687695445146afce1b533d565382b412edde6 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:51:44 +0100
+Subject: [PATCH 32/49] Buy and Sell swapped
+
+---
+ src/bybit/client.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index ab7c51f..5140f3d 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -178,13 +178,13 @@ void Client::handleMessage(std::string_view message)
+     for (auto& kv: js["data"]["a"]) {
+         double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_.applyDelta(Side::Buy, px, amt, amt == 0);
++        builder_.applyDelta(Side::Sell, px, amt, amt == 0);
+     }
+ 
+     for (auto& kv: js["data"]["b"]) {
+         double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_.applyDelta(Side::Sell, px, amt, amt == 0);
++        builder_.applyDelta(Side::Buy, px, amt, amt == 0);
+     }
+ 
+     std::print("{} ({}) | {} ({})\n", book_.level(Side::Buy, 0).px, book_.level(Side::Buy, 0).amt,
+-- 
+2.48.1.windows.1
+

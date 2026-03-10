@@ -1,0 +1,1 @@
+/opt/rh/gcc-toolset-14/root/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/EqvilentEventBus.dir/link.d CMakeFiles/EqvilentEventBus.dir/main.cpp.o -o bin/EqvilentEventBus  -lpthread

@@ -1,0 +1,73 @@
+From 111d6b067a585d4c51b67a4b1d5a8654d7d3d690 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 14:26:38 +0100
+Subject: [PATCH 41/49] Ping timer is not reset after first ping
+
+---
+ src/bybit/client.cpp | 18 +++++++++++-------
+ src/bybit/client.hpp |  1 +
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index d25c49e..7125c1a 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -16,7 +16,7 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+     resolver_(net::make_strand(ioc)),
+     ws_(net::make_strand(ioc), ctx),
+     on_done_(std::move(on_done)),
+-    ping_timer_(net::make_strand(ioc), boost::asio::chrono::seconds(20)),
++    ping_timer_(net::make_strand(ioc)),
+     topic_(std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH)),
+     subscribe_msg_(std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_)),
+     ping_msg_(R"({"op":"ping"})"),
+@@ -108,9 +108,7 @@ void Client::on_write_subscribe(beast::error_code ec, std::size_t bytes_transfer
+         return;
+     }
+ 
+-    ping_timer_.async_wait(beast::bind_front_handler(
+-                &Client::on_ping_timer,
+-                shared_from_this()));
++    pingLater();
+ 
+     ws_.async_read(buffer_, beast::bind_front_handler(
+                 &Client::on_read,
+@@ -136,9 +134,7 @@ void Client::on_write_ping(beast::error_code ec, std::size_t bytes_transferred)
+         return;
+     }
+ 
+-    ping_timer_.async_wait(beast::bind_front_handler(
+-                &Client::on_ping_timer,
+-                shared_from_this()));
++    pingLater();
+ }
+ 
+ void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
+@@ -201,4 +197,12 @@ void Client::handleMessage(std::string_view message)
+             book_.level(Side::Sell, 0).px, book_.level(Side::Sell, 0).amt);
+ }
+ 
++void Client::pingLater()
++{
++    ping_timer_.expires_after(boost::asio::chrono::seconds(20));
++    ping_timer_.async_wait(beast::bind_front_handler(
++                &Client::on_ping_timer,
++                shared_from_this()));
++}
++
+ } // namespace bybit
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index a2c9dd7..7b84de5 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -40,6 +40,7 @@ private:
+     void on_ping_timer(beast::error_code ec);
+ 
+     void handleMessage(std::string_view message);
++    void pingLater();
+ 
+     ip::tcp::resolver resolver_;
+     websocket::stream<ssl::stream<beast::tcp_stream>> ws_;
+-- 
+2.48.1.windows.1
+

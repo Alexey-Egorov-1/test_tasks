@@ -1,0 +1,105 @@
+Ilya Alexandrov is No /mid level candidate/
+
+The event bus implementation shows basic understanding of type erasure but has significant correctness and design issues. The orderbook bug review is very weak — the candidate missed the large majority of critical and warning-level bugs.
+
+================================================================================
+EVENT BUS
+================================================================================
+
+Correctly understood the task: implemented non-template SyncEventBus and AsyncEventBus classes that handle multiple event types via type erasure (ICallbackHolder virtual interface + std::type_index).
+
+Positives:
+- Correct type erasure approach: virtual ICallbackHolder base class with template CallbackHolder<Event> subclass, stored via std::unique_ptr (SyncEventBus) and std::shared_ptr (AsyncEventBus)
+- Uses std::type_index for mapping event types to subscriber vectors — correct approach
+- Uses explicit on CallbackHolder constructor
+- AsyncEventBus uses dedicated dispatch thread with condition_variable and proper shutdown logic (atomic running flag, notify + join)
+- Uses std::move for callback parameters
+- Provided demo code in main() demonstrating both sync and async usage with multiple event types
+
+Negatives:
+- No build system provided (no CMakeLists.txt, no Makefile) — just a single .cpp file
+- No tests — only demo code in main()
+- No README or documentation explaining design decisions
+- Everything crammed into a single file — no header/source separation, no project structure
+- SyncEventBus is NOT thread-safe at all — no mutex, no locks of any kind
+- AsyncEventBus has data races: subscribers map is accessed from both the dispatch thread (processEvents) and calling threads (subscribe/unsubscribe) without synchronization. The queueMutex only protects the event queue, not the subscribers map
+- Broken unsubscribe design: uses integer indices as subscription IDs, but after erasing an element all subsequent indices shift, invalidating previously returned IDs. This is a fundamental correctness bug
+- No RAII subscription pattern — manual unsubscribe with integer IDs is error-prone and not idiomatic modern C++
+- No exception handling in callback execution — if any callback throws, it propagates up and breaks the entire bus
+- QueuedEvent struct has an unused callback field always set to nullptr — dead code
+- clone() method in ICallbackHolder is implemented but never used — dead code
+- No code reuse between SyncEventBus and AsyncEventBus — significant duplication
+- dispatch() method in AsyncEventBus is nearly useless — just calls notify_one() but the processing thread already runs continuously
+- Signed/unsigned comparison: subscription_id (int) < it->second.size() (size_t)
+- No const correctness on publish() methods
+- No modern C++ attributes like [[nodiscard]]
+
+The event bus is functional for simple single-threaded demos but would not work correctly in any production or multi-threaded scenario.
+
+================================================================================
+ORDERBOOK BUG REVIEW
+================================================================================
+
+Critical: 4 / 13 = 30.8% (threshold: 70%) — FAILED
+Warning: 3 / 12.5 = 24% (threshold: 50%) — FAILED
+Bonus: 0 / 7
+
+--- Critical scoring (max 13) ---
+
+[+0.5] OpenSSL dependency missing — FOUND (CMakeLists.txt)
+[+0.5] void main → int main — FOUND (main.cpp)
+[+0.5] Missing semicolon after enum — FOUND (book.hpp)
+[+0.5] std::format escaping — FOUND (client.cpp, proposed std::vformat replacement)
+[ 0  ] Wrong this lifetime in Boost callbacks — NOT FOUND
+[ 0  ] Buffer not cleared — NOT FOUND
+[ 0  ] Invalid ping_timer_ usage (expiration not updated) — NOT FOUND
+[ 0  ] Buy/sell swap in applyDelta — NOT FOUND
+[+1  ] Unsigned loop always >= 0 — FOUND (bookbuilder.cpp infinite loop with size_t)
+[ 0  ] ping_timer_ not cancelled on stop — NOT FOUND
+[ 0  ] Subscribe sent instead of ping — NOT FOUND
+[+1  ] NaN comparison — FOUND (book.hpp PriceLevel::empty() always returns false)
+[ 0  ] No TLS certificate verification — NOT FOUND
+[ 0  ] No proper snapshot/delta type handling — NOT FOUND
+
+--- Warning scoring (max 12.5) ---
+
+[ 0  ] No readme/docs/tests — not mentioned
+[ 0  ] Inconsistent naming — not mentioned
+[ 0  ] Double precision issues — not mentioned
+[ 0  ] target_include_directories — not mentioned
+[ 0  ] GLOB usage — not mentioned
+[+0.5] No argv checks — FOUND (main.cpp)
+[+1  ] Bad signal handling — FOUND (proposed net::signal_set + async_wait — full point for providing proper solution)
+[ 0  ] Missing <string_view> include — not mentioned
+[ 0  ] Missing #pragma once in book.hpp — not mentioned
+[ 0  ] enum → enum class — not mentioned
+[ 0  ] C-style cast in shuffleLevels — not mentioned
+[ 0  ] Poor applyDelta interface — not mentioned
+[ 0  ] Useless inline in pxCmp — not mentioned
+[ 0  ] Missing explicit constructor — not mentioned
+[+0.5] Magic constant 200 vs BYBIT_DEPTH — FOUND (bookbuilder.hpp)
+[+0.5] using namespace in header — FOUND (client.hpp)
+[ 0  ] Unnecessary copy in handleMessage — not mentioned
+[+0.5] Raw new → RAII — FOUND (client.hpp/client.cpp builder_ raw pointer)
+[ 0  ] [[nodiscard]] / likely / unlikely — not mentioned
+[ 0  ] Binary search for orderbook — not mentioned
+
+--- Bonus scoring (max 7) ---
+
+[ 0  ] Ping timer period too large — NOT FOUND
+[ 0  ] No websocket error/reconnection handling — NOT FOUND
+[ 0  ] Wrong delta application order — NOT FOUND
+
+--- Key misses ---
+
+Most concerning: the candidate found only the "surface-level" bugs (compilation errors, one logic bug, one comparison bug) but missed nearly all deeper logic and architecture issues:
+- Wrong this lifetime in Boost callbacks (1pt) — fundamental lifetime/ownership bug
+- Buffer not cleared between reads (1pt) — causes data corruption
+- Buy/sell swap in applyDelta (1pt) — major logic error, asks and bids are reversed
+- Subscribe message sent instead of ping (1pt) — obvious if you read the ping handler code
+- ping_timer_ not cancelled on stop (1pt) — resource leak
+- Invalid ping_timer_ expiration update (1pt) — timer won't fire again
+- No TLS certificate verification (1pt) — security vulnerability
+- No snapshot/delta type handling (2pt) — the highest-value critical item
+
+The candidate found 11 issues total. The review reads like a surface-level pass — compilation errors and a couple of obvious logic bugs were caught, but the deeper architectural, lifetime, and protocol-level issues were entirely missed.

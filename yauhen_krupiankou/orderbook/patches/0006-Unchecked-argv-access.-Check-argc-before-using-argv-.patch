@@ -1,0 +1,37 @@
+From 1e2bad9bb1ce8309daa5949bddeebdb31f8ba20b Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 17:08:45 +0100
+Subject: [PATCH 06/49] Unchecked argv access. Check argc before using argv[1].
+ Also messages should be const, and possibly unsigned
+
+---
+ src/main.cpp | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/main.cpp b/src/main.cpp
+index 9b40e34..deeaa29 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1,4 +1,5 @@
+ #include "bybit/client.hpp"
++#include <print>
+ 
+ #include <unistd.h>
+ 
+@@ -12,7 +13,12 @@ void signalHandler(int signum)
+ int main(int argc, char** argv)
+ {
+     signal(SIGINT, signalHandler);
+-    int messages = std::stoi(argv[1]);
++    if (argc != 2) {
++        std::println(stderr, "Usage: {} <number_of_messages>", argv[0]);
++        return 1;
++    }
++
++    const int messages = std::stoi(argv[1]);
+ 
+     ssl::context ctx{ssl::context::tlsv12_client};
+     ctx.set_verify_mode(ssl::verify_none);
+-- 
+2.48.1.windows.1
+

@@ -1,0 +1,28 @@
+From 3f176dc7401172ed92680f8cba0f576da63aaca7 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:04:12 +0100
+Subject: [PATCH 26/49] Unnecessary cast and pointer arithmetic. Use array
+ indexing
+
+---
+ src/book.hpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 8e53b4b..1d1265d 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -69,8 +69,8 @@ private:
+             return;
+         }
+ 
+-        char* levels = (char*)(side == Side::Buy ? bidLevelsArr : askLevelsArr).data();
+-        std::memmove(levels + toIdx * sizeof(PriceLevel), levels + fromIdx * sizeof(PriceLevel), count * sizeof(PriceLevel));
++        std::array<PriceLevel, MAX_NUM_LEVELS>& levels = (side == Side::Buy ? bidLevelsArr : askLevelsArr);
++        std::memmove(&levels[toIdx], &levels[fromIdx], count * sizeof(PriceLevel));
+     }
+ 
+     std::array<PriceLevel, MAX_NUM_LEVELS> bidLevelsArr;
+-- 
+2.48.1.windows.1
+

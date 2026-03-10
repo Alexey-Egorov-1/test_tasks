@@ -1,0 +1,24 @@
+From f70d974ef294cabb50fcb246fd52e550fb8249e0 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 17:52:37 +0100
+Subject: [PATCH 14/49] Unused namespace alias http
+
+---
+ src/bybit/client.hpp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index 8c477ca..c3663aa 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -13,7 +13,6 @@
+ #include "constants.hpp"
+ 
+ namespace beast = boost::beast;
+-namespace http = beast::http;
+ namespace websocket = beast::websocket;
+ namespace net = boost::asio;
+ namespace ssl = boost::asio::ssl;
+-- 
+2.48.1.windows.1
+

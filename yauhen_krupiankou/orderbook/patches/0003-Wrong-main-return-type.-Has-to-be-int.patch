@@ -1,0 +1,25 @@
+From 818d8661a300e1bb9e816a422ed49f45554e9d16 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 15:58:10 +0100
+Subject: [PATCH 03/49] Wrong main return type. Has to be int
+
+---
+ src/main.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/main.cpp b/src/main.cpp
+index fd378d1..9b40e34 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -9,7 +9,7 @@ void signalHandler(int signum)
+     ioc.stop();
+ }
+ 
+-void main(int argc, char** argv)
++int main(int argc, char** argv)
+ {
+     signal(SIGINT, signalHandler);
+     int messages = std::stoi(argv[1]);
+-- 
+2.48.1.windows.1
+

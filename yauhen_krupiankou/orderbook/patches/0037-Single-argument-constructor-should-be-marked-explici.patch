@@ -1,0 +1,25 @@
+From 878ec4c403063ca35696581202f02a8b4eb7d578 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 17:36:57 +0100
+Subject: [PATCH 37/49] Single argument constructor should be marked explicit
+
+---
+ src/bybit/bookbuilder.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/bybit/bookbuilder.hpp b/src/bybit/bookbuilder.hpp
+index a0d134c..e74b9c3 100644
+--- a/src/bybit/bookbuilder.hpp
++++ b/src/bybit/bookbuilder.hpp
+@@ -13,7 +13,7 @@ namespace bybit {
+  */
+ class Bookbuilder {
+ public:
+-    Bookbuilder(Book<BYBIT_DEPTH>* _book);
++    explicit Bookbuilder(Book<BYBIT_DEPTH>* _book);
+ 
+     void clear();
+     void applyDelta(Side side, double px, double amt, bool remove);
+-- 
+2.48.1.windows.1
+

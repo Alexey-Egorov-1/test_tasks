@@ -1,0 +1,241 @@
+I structured the report in the following way: the 1st section has general thoughts. After it, all the problems are broken into sections, one for each logical entity. Inside the sections the problems are approximately sorted by severity. Critical on top, style-related at the bottom. I considered making a Google doc or Notion table, but decided it would be an overkill and formatting it would take more time. 
+
+
+
+
+** General thoughts **
+
+#1 Current code makes it virtually impossible to run thorough unit testing with mocks without deep refactoring.
+
+#2 Logic should depend on abstractions, not on concrete implementations. Business logic should be separated from I/O, data parsing and other technical details.
+
+#3 Storing finance-related quantities in floating point is a bad idea. Better use integral types. Floats should be compared with epsilon.
+
+#4 Const-correctness is not thought through. No noexcept used, and in general the error handling is virtually absent.
+
+#5 Performance is not accounted for: constexpr, choice of containers, parsers, etc. nlohmann::json is very convenient, but afaik it is not the fastest.
+
+#6 Preferred #include order: first language headers, then external libs/utils, then own headers. In .cpp files the last #include should be the relevant .hpp file. 
+
+#7 The comments in the code are sparse and incomplete, which makes them less useful and even potentially harmful. Sometimes it is a serious issue: in my practice an inaccurate comment left by the author of a complex audio decoder logic led my colleague to misunderstanging, which later led to me spending a couple of days figuring out the source of playback issues and finally finding out that our usage of the decoder was incorrect in specific high load cases. 
+
+
+
+
+** class Book **
+
+#8 Critical bug: no snapshot processing logic, only delta. In general, the logic described by the docs is not expressed in the code.
+
+#9 shuffleLevels() creates duplicate PriceLevels and leaves arrays in an invalid state, strictly speaking. Error-prone.
+
+#10 No bounds checking at all. The methods with level argument should at least have assert(lvl < depth()).
+
+#11 Not that much depends on template<size_t MAX_NUM_LEVELS>, could use constructor param and std::vector without templates.
+
+#12 Possible garbage in arrays after construction. Constructor doesn't call clear(), Bookbuilder::clear() never called.
+
+#13 shuffleLevels() is a wrong name. Shift/move is better for the current logic.
+
+#14 shuffleLevels() { ... (char*) and std::memmove - very error-prone, old C-style. No check for valid return value. Use modern std::copy or std::rotate if necessary.
+
+#15 clear() { for (int... - should be size_t. 
+In general (for auto& p : bidLevelsArr) p.clear(); is better
+
+#16 namespace bybit is missing, possible name conflicts and global namespace pollution.
+
+#17 Using std::array with only 200 POD types does not give performance benefits but adds complexity. List could be a better choice since it would make inserting and deleting easier.
+
+#18 side == Buy - needs Side::, may not compile. Also inconsistent, there already is side == Side::Buy
+
+#19 ask and bidLevelsArr - "Arr" suffix is redundant. "bidLevels" is enough.
+
+#20 level(Side side, size_t l) - using "l" as a name is bad style. Looks like "1".
+
+#21 insertLevel() lvlIdx is index variable, it is semantically less significant than the level itself, but the level reference is defined like "auto& lvl" which is a shorter name.
+
+#22 In general, "lvlIdx" is too long a name for the index arg. "i" or "lvl" is enough
+
+
+
+
+** struct PriceLevel **
+
+#23 empty(): NaN != NaN by standard.
+
+#24 Using NaN for a valid logical state is a bad practice. Separate bool flag, std::optional or named constant -1 would work fine in this context.
+Minimal fix would be std::isnan(px).
+
+#25 To avoid logical errors, PriceLevel should have getters and private fields.
+
+#26 PriceLevel(), clear(), empty() could be constexpr.
+
+#27 "px", "amnt" - bad names.
+
+#28 Constructor is redundant - initialize fields like amount_ { 0 }.
+
+#29 namespace bybit is missing, possible name conflicts and global namespace pollution.
+
+#30 Methods with empty body just eat up vertical space. 
+One-liners like empty() could use 1 line instead of 4.
+
+
+
+
+** enum Side **
+
+#31 missing ";" after the enum.
+
+#32 namespace bybit is missing, possible name conflicts and global namespace pollution.
+
+#33 Redundant = 0 and = 1. By default enum fields always start with 0 and increment linearily.
+
+
+
+
+** class Client **
+
+#34 Critical bug in handleMessage(): switched buy/sell logic. "a" is asks, "b" is bids as per docs.
+
+#35 The class manages a connection. But it owns a Bookbuilder and a Book - bad design. 
+
+#36 The docs say "the snapshot data will be pushed again when there is no change in 3 seconds, and the "u" will be the same as that in the previous message". handleMessage() does not check cases like this.
+
+#37 No reconnection logic, no graceful shutdown if connection breaks or can't be established.
+The only SSL error check is in run(). 
+Also, other errors call ::on_error(), but this one doesn't
+
+#38 on_ping_timer() sends subscribe_msg_ instead of ping message.
+
+#39 If the Client object is destroyed before async operations complete, this pointer is no longer valid.
+
+#40 buffer_ is not cleared after buffers_to_string().
+Also, std::string_view could be used here, as well as in handleMessage() message argument.
+
+#41 ping_timer_ is never being reset
+
+#42 Bookbuilder* builder_ - use smart pointer instead. 
+
+#43 No move/copy ctors - what happens with the raw pointer members?
+
+#44 Time intervals (ping_timer_, expires_after) are hardcoded. 
+Also, there's no reinforcement of the IP limits mentioned in the docs (but that's not the only doc-related problem anyway).
+
+#45 The logic of different connection layers is not separated and not well expressed (wtf is ws_.next_layer()?). 
+
+#46 Parser must be a separate class wrapping nlohmann::json, and strictly speaking Client should not depend on the parcing backend.
+(However, many devs think that nlohmann::json should become a part of std and a standard container)
+
+#47 No error handling around parcing:
+Parsing must be in try-catch.
+No error checking on std::stod().
+No check for kv[] size or other fields' validity.
+handleMessage() doesn't return any error code
+
+#48 std::print in handleMessage() better be a separate method like print_best_orders() and possibly print top n levels.
+
+#49 Using std::print is inconsistent and the whole statement is unreadable. Assuming level 0 has the best entries, it better be 
+const auto& buy = book_.level(Side::Buy, 0);
+const auto& sell = book_.level(Side::Sell, 0);
+std::print("formatting stuff...", buy.price(), buy.amount(), sell.price(), sell.amount());
+Also, the "{} ({}) | {} ({})\n" format is not readable - what do the numbers mean?
+
+#50 All the shorthands for namespaces are better be hidden inside the namespace
+Things like namespace net = boost::asio; can be misleading
+
+#51 Code is heavily reliant on Boost. It may be better to have typedefs to make it both more readable and easily maintainable if you want to switch some parts to other libs. You could have something like types.hpp where you'd have typedef beast::error_code err_code_t or something.
+
+#52 Mixed cases in naming: handleMessage(), on_close(), etc.
+
+#53 Pointer members better have a prefix or suffix, like p_builder_.
+
+#54 Client(... int messages) - bad naming. The param represents max number of messages before closing the connection.
+
+#55 on_handshake() / on_ssl_handshake() - from the name it is unclear what's the purpose of the first one. Better be on_websocket_handshake or something.
+
+#56 std::size_t in args is inconsistent. size_t is the same as std::size_t.
+
+#57 Args endpoint_type and bytes_transferred are never used.
+
+#58 No need to name the args in method declarations when their types are descriptive, i.e. you can just have on_ssl_handshake(err_code_t)
+
+#59 The statement "using json = nlohmann::json" should be put inside the parcing method.
+This shorthand is not even used in handleMessage().
+
+
+
+
+** class Bookbuilder **
+
+#60 Bad naming - it is not a builder. Builder is a creation pattern.
+
+#61 Bookbuilder(Book<200>* _book) - 200 instead of MAX_LEVELS
+
+#62 applyDelta() for (auto idx - loop index type should be explicit. 
+size_t idx is always >= 0. Potentially infinite loop.
+Also, no reason for the top-down loop. Start from 0 and make less mistakes. Are there rules of thumb that say that we have to modify the last part of the array more often than the first one? Does it make a difference for 200 levels?
+
+#63 The applyDelta() logic better be rewritten. Seems like there's a bug for the ask side. 
+
+#64 pxCmp() has bad naming, strange implementation, and has no reason to be a class method. It can be a free function in a namespace in the .cpp file or a <=> operator if the compiler supports it.
+
+#65 applyDelta( ... bool remove) argument is not needed - removal depends upon the amount
+
+#66 applyDelta() if (remove) book->deleteLevel(side, idx) must be done at the beginning. It is a separate logical action.
+if (!remove && insertIdx < book->depth()) no need for !remove if the function is clearly written.
+
+#67 Bookbuilder(Book<200>* _book) - why the "_" prefix?
+
+
+
+
+** constants **
+
+#68 These constants should not be hardcoded. Usually it's better to have a set of config files.
+
+#69 Globals is an antipattern.
+
+#70 int BYBIT_DEPTH - unclear naming, and better be size_t.
+
+#71 constexpr std::string_view is ok for C++17. But const char * const is inconsistent and old style.
+
+#72 Better explicitly write "inline" here.
+
+#73 namespace bybit is missing, possible name conflicts and global namespace pollution.
+
+
+
+
+** main.cpp **
+
+#74 No check for argc.
+
+#75 Disables SSL verification ctx.set_verify_mode(ssl::verify_none)
+
+#76 Global net::io_context ioc
+
+#77 Should be int main() by the standard. 
+
+#78 Client header has #include <memory> but it's better for each file to include the used standard headers
+
+
+
+
+** CMake, git, etc. **
+
+#79 No set(CMAKE_CXX_STANDARD_REQUIRED ON) - better enforce the standard
+
+#80 Seems like the only C++23 feature is std::print and it is not critical. It narrows the choice of compilers without any real benefits.
+
+#81 Two separate CMakeLists.txt for such a small project is a bit overkill.
+
+#82 Boost is huge, it allows for granular dependencies, but it would make the CMakeLists.txt more complex, so I guess it's fine.
+
+#83 Gitignore doesn't contain the usual temporal build system related stuff, IDE files, etc.
+
+
+
+
+
+** Final thoughts **
+
+I had a good laugh, thanks. I once had a somewhat similar code review in a company. The code base was purchased without technical due dilligence (hard to believe, I know), it was much larger, and it was in Digital Signal Processing domain. It was written by non-programmers with great ideas in Swift and rewritten by them in C++ with all the possible mistakes on logical, language and domain levels. I fixed it in several months, but the best thing I did later is I threw it away and rewrote it faster with much better functionality and performance.

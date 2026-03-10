@@ -1,0 +1,26 @@
+From 656eb73fe3db6304eb9df3e859422583cc8856b3 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 17:19:40 +0100
+Subject: [PATCH 35/49] Add static_assert to ensure PriceLevel is trivially
+ copyable
+
+---
+ src/book.hpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index c1bc7e9..d1afc53 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -70,6 +70,8 @@ public:
+ 
+ private:
+     void shiftLevels(Side side, size_t fromIdx, size_t toIdx, size_t count) {
++        static_assert(std::is_trivially_copyable_v<PriceLevel>);
++
+         if (count == 0) [[unlikely]] {
+             return;
+         }
+-- 
+2.48.1.windows.1
+

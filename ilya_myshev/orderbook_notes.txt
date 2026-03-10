@@ -1,0 +1,44 @@
+main.cpp
+1) void main(int argc, char** argv) should be changed to int main(int, char*[]) and add return 0 to the end of function. Could be problems with compilers.
+2) argv is used without checking argc. Could be out of bounds problem. Need to validate argc >= 2 and print usage message if not.
+3) Missing headers includes. (signal)
+4) std::make_shared<bybit::Client>(ioc, ctx, messages)->run(); Result of make_shared execution should be saved in some variable to manage object life time. Inside client will be UB with this members handling.
+5) ctx.set_verify_mode(ssl::verify_none) - is not safe as tls cert validation is disabled in this case.
+6) int messages = std::stoi(argv[1]) value should be verified. At internal client logic it can't be negative. So better to change datatype to size_t and verify on argument parsing.
+7) Better use sigaction() instead of signal() as sigaction is safe to use in multi-threaded applications
+8) Global net::io_context ioc better to move to local in main function.
+
+constants.hpp
+1) better to use constexpr std::string_view instead of constexpr const char * const for string constants.
+
+client.cpp
+1) std::stod(kv[0].get<nlohmann::json::string_t>()). Better to directly extract number_float_t values from JSON instead of conversion with stod.
+2) Client::handleMessage ingnores field u (Update ID). In case if u = 1 boook should be re-initialized as service was restarted. Also updates can come in different order and in this case book will be corrupted.
+3) recommended ping period in Bybit documentation is 20 seconds. In actual code we have 1 minute
+4) For ping operation is used operation subscription and response is never analyzed. Samlpe of recommended ping operation in documentation: ws.send(JSON.stringify({"req_id": "100001", "op": "ping"}));
+5) General logic issue - after client is subsribed server will send snapshot and book should be initialized with it. After it server pushes delta and it should be applied to the book. Also server can push snapshot message and book should be re-initialized from it. In actual code implemented only delta applying and no differences between messages snapshot and delta.
+6) No handling for websocket close frames, no reconnect logic.
+7) Using raw pointer for builder_ better to change to smart pointer.
+8) missing validations for JSON content parsing. Need to check precense and datatype for fields.
+9) predefined strings (like request parameters, field names "data", "topic", message content, topic name "orderbook.{}.BTCUSDT") should be moved to constants (inline constexpr const char*)
+
+client.hpp
+1) namespace net = boost::asio; - inconsistent namespace aliasing as it can lead to ambiguos naming. Better asio = boost::asio
+2) Bookbuilder* builder_; - better use std::unique_ptr<Bookbuilder> instead
+
+book.hpp
+1) shuffleLevels should be rather named as shiftLevels or moveLevels
+2) deleteLevel, insertLevel, shuffleLevels does not perform indexes checks/validation for valid value inside book borders.
+3) initializations levels to NaN complicates comparisons. Better to initialize it to 0
+4) missed semicolon after enum Side declaration.
+
+bookbuilder.cpp
+1) Bookbuilder::applyDelta. string 29-31 (if (remove) {}). In case when instance should be removed - we don't need to update it's values. So is should be
+	if (remove) {
+		book->deleteLevel(side, idx);
+	} else {
+		lvl.px = px;
+		lvl.amt = amt;
+	}
+2) Bookbuilder::applyDelta. string 36. In case if new element is better than the best existing element (in the end of the list) insertIdx will be calculated as book->depth() - 1 + 1. Condition at string 43 will not be true and new element will not be inserted. It means that new values never will be added to the book.
+3) pre-defined size of book - 200. Not flexible approach.

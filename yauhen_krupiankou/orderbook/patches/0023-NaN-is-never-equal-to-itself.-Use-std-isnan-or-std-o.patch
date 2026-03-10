@@ -1,0 +1,35 @@
+From 0b606aee1cbeae1aa2a5109b0e3486ad88fd37a4 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 01:29:43 +0100
+Subject: [PATCH 23/49] NaN is never equal to itself. Use std::isnan() or
+ std::optional<double> for px validation
+
+---
+ src/book.hpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 5365796..4304467 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -2,6 +2,8 @@
+ #include <limits>
+ #include <cstring>
+ 
++#include <cmath>
++
+ enum Side {
+     Buy = 0,
+     Sell = 1
+@@ -23,7 +25,7 @@ struct PriceLevel {
+ 
+     bool empty() const
+     {
+-        return px == std::numeric_limits<double>::quiet_NaN();
++        return std::isnan(px);
+     }
+ };
+ 
+-- 
+2.48.1.windows.1
+

@@ -1,0 +1,18 @@
+Malvin is No /sen level candidate/
+The code compiles and runs successfully.
+Advantages:
+
+The candidate implemented a method to unsubscribe from an event
+Uses Read-Copy-Update pattern to make publish more efficient while preserving thread-safety of subscribe and publish
+The candidate provided CMakeLists.txt, the project is well-structured, code is easy to read
+Comprehensively explains why a particular decision is selected
+Thread-safety is implemented in a correct way
+
+
+Disadvantages:
+
+The candidate didn't understand the test task. His SyncEventBus includes an explicit EventType. So, the class can accept EventType and also its child classes
+ The candidate requires the event type to be polymorphic: static_assert(std::is_polymorphic_v<EventType> . I think it's an overly strict limitation
+I think that one can use std::memory_order_relaxed instead of std::memory_order_release/std::memory_order_acquire
+The candidate doesn't catch exceptions when he invokes callbacks
+

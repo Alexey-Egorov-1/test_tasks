@@ -1,0 +1,31 @@
+From 1355b77b86bb2d26719c49a7e01d9e03467f989e Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 13:50:32 +0100
+Subject: [PATCH 39/49] Class members should be initialized in member
+ initializer list
+
+---
+ src/bybit/client.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 4109e91..2fd2cdd 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -17,11 +17,11 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+     ws_(net::make_strand(ioc), ctx),
+     on_done_(std::move(on_done)),
+     ping_timer_(net::make_strand(ioc), boost::asio::chrono::seconds(20)),
++    topic_(std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH)),
++    subscribe_msg_(std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_)),
+     num_messages_(messages),
+     builder_(&book_)
+ {
+-    topic_ = std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH);
+-    subscribe_msg_ = std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_);
+ }
+ 
+ void Client::run()
+-- 
+2.48.1.windows.1
+

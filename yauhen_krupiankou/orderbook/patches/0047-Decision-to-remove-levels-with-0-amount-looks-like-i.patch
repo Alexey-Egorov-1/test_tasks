@@ -1,0 +1,63 @@
+From 91b5196ade4ee030652e570c2e7359568759eb4e Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 17:24:37 +0100
+Subject: [PATCH 47/49] Decision to remove levels with 0 amount looks like
+ implementation detail of BookBuilder. Move it there
+
+---
+ src/bybit/bookbuilder.cpp | 3 ++-
+ src/bybit/bookbuilder.hpp | 2 +-
+ src/bybit/client.cpp      | 4 ++--
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index 2834713..22f98b8 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -14,8 +14,9 @@ void Bookbuilder::clear()
+     book->clear();
+ }
+ 
+-void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
++void Bookbuilder::applyDelta(Side side, double px, double amt)
+ {
++    const bool remove = (amt == 0);
+     size_t insertIdx = 0;
+ 
+     size_t idx = book->depth();
+diff --git a/src/bybit/bookbuilder.hpp b/src/bybit/bookbuilder.hpp
+index b9d201f..23e5ccb 100644
+--- a/src/bybit/bookbuilder.hpp
++++ b/src/bybit/bookbuilder.hpp
+@@ -16,7 +16,7 @@ public:
+     explicit Bookbuilder(Book<BYBIT_DEPTH>* _book);
+ 
+     void clear();
+-    void applyDelta(Side side, double px, double amt, bool remove);
++    void applyDelta(Side side, double px, double amt);
+ 
+ private:
+     Book<BYBIT_DEPTH>* book;
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index b538210..4d7c182 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -189,13 +189,13 @@ bool Client::handleMessage(std::string_view message)
+     for (auto& kv: js["data"]["a"]) {
+         const double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         const double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_.applyDelta(Side::Sell, px, amt, amt == 0);
++        builder_.applyDelta(Side::Sell, px, amt);
+     }
+ 
+     for (auto& kv: js["data"]["b"]) {
+         const double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+         const double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+-        builder_.applyDelta(Side::Buy, px, amt, amt == 0);
++        builder_.applyDelta(Side::Buy, px, amt);
+     }
+ 
+     const PriceLevel bestBid = book_.level(Side::Buy, 0);
+-- 
+2.48.1.windows.1
+

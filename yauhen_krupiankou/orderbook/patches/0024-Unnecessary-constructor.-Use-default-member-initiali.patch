@@ -1,0 +1,32 @@
+From 7957b76da65a9f8712e5d02a888fe117058b5088 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:02:11 +0100
+Subject: [PATCH 24/49] Unnecessary constructor. Use default member
+ initializers instead
+
+---
+ src/book.hpp | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 4304467..0f76f18 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -10,12 +10,8 @@ enum Side {
+ };
+ 
+ struct PriceLevel {
+-    double px;
+-    double amt;
+-
+-    PriceLevel(): px{std::numeric_limits<double>::quiet_NaN()}, amt{0}
+-    {
+-    }
++    double px = std::numeric_limits<double>::quiet_NaN();
++    double amt = 0;
+ 
+     void clear()
+     {
+-- 
+2.48.1.windows.1
+

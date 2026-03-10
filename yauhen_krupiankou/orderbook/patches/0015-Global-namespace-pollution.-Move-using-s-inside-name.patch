@@ -1,0 +1,49 @@
+From c2826fb4d9ab22caa308965b9f7f7cc1fe82e8af Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Fri, 12 Dec 2025 18:04:48 +0100
+Subject: [PATCH 15/49] Global namespace pollution. Move using-s inside
+ namespace
+
+---
+ src/bybit/client.hpp | 4 ++--
+ src/main.cpp         | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index c3663aa..cce250e 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -12,14 +12,14 @@
+ #include "bookbuilder.hpp"
+ #include "constants.hpp"
+ 
++namespace bybit {
++
+ namespace beast = boost::beast;
+ namespace websocket = beast::websocket;
+ namespace net = boost::asio;
+ namespace ssl = boost::asio::ssl;
+ namespace ip = boost::asio::ip;
+ 
+-namespace bybit {
+-
+ class Client : public std::enable_shared_from_this<Client> {
+ public:
+     Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_only_function<void()> on_done);
+diff --git a/src/main.cpp b/src/main.cpp
+index cb67c43..429e37d 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -5,6 +5,9 @@
+ 
+ int main(int argc, char** argv)
+ {
++    namespace net = boost::asio;
++    namespace ssl = boost::asio::ssl;
++
+     if (argc != 2) {
+         std::println(stderr, "Usage: {} <number_of_messages>", argv[0]);
+         return 1;
+-- 
+2.48.1.windows.1
+

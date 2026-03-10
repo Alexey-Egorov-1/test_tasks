@@ -1,0 +1,145 @@
+From e756b1710e5baefa0f9bc702c1e253120040836a Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sun, 14 Dec 2025 20:50:39 +0100
+Subject: [PATCH 48/49] Bookbuilder::applyDelta is inefficient and
+ overengineered. For maintaining sorted order use std::lower_bound
+
+---
+ src/book.hpp              | 10 +++++
+ src/bybit/bookbuilder.cpp | 77 +++++++++++++++++++++++----------------
+ src/bybit/bookbuilder.hpp |  1 +
+ 3 files changed, 57 insertions(+), 31 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index d1afc53..f7e5bba 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -32,6 +32,16 @@ struct PriceLevel {
+ template<size_t MAX_NUM_LEVELS>
+ class Book {
+ public:
++    auto begin(this auto&& self, Side side)
++    {
++        return side == Side::Buy ? self.bidLevelsArr.begin() : self.askLevelsArr.begin();
++    }
++
++    auto end(this auto&& self, Side side)
++    {
++        return side == Side::Buy ? self.bidLevelsArr.end() : self.askLevelsArr.end();
++    }
++
+     constexpr void clear()
+     {
+         for (auto& level : bidLevelsArr) {
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index 22f98b8..e231d4d 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -1,8 +1,5 @@
+ #include "bookbuilder.hpp"
+ 
+-#include <cmath>
+-#include <compare>
+-
+ namespace bybit {
+ 
+ Bookbuilder::Bookbuilder(Book<BYBIT_DEPTH>* _book): book(_book)
+@@ -16,37 +13,55 @@ void Bookbuilder::clear()
+ 
+ void Bookbuilder::applyDelta(Side side, double px, double amt)
+ {
+-    const bool remove = (amt == 0);
+-    size_t insertIdx = 0;
+-
+-    size_t idx = book->depth();
+-    while(idx > 0) {
+-        --idx;
+-        auto& lvl = book->level(side, idx);
+-        if (lvl.empty()) {
+-            continue;
+-        }
+-        // >0 if existing level better than 'px', 0 if same, <0 if existing level is worse than 'px'
+-        const std::partial_ordering px_cmp = (side == Side::Buy) ? lvl.px <=> px : px <=> lvl.px;
+-
+-        if (px_cmp == 0) { // existing level is at price 'px'; shift the rest of the book up (and clear out last level)
+-            lvl.px = px;
+-            lvl.amt = amt;
+-            if (remove) {
+-                book->deleteLevel(side, idx);
+-            }
+-            return;
+-        } else if (px_cmp > 0) { // existing level is better than 'px': therefore there is no existing level *at* price 'px'
+-            insertIdx = idx + 1;
+-            break;
+-        } else { // existing level is worse than 'px', so inspect the next one
+-            continue;
+-        }
++    const auto [found, index] = findLevelIndex(side, px);
++
++    if (index >= book->depth()) {
++        return;
++    }
++
++    if (found && amt != 0) {
++        book->level(side, index).amt = amt;
++        return;
+     }
+ 
+-    if (!remove && insertIdx < book->depth()) {
+-        book->insertLevel(side, insertIdx, px, amt);
++    if (found && amt == 0) {
++        book->deleteLevel(side, index);
++        return;
++    }
++
++    if (!found && amt != 0) {
++        book->insertLevel(side, index, px, amt);
++        return;
+     }
+ }
+ 
++std::pair<bool, std::size_t> Bookbuilder::findLevelIndex(Side side, double px)
++{
++    const auto begin = book->begin(side);
++    const auto end = book->end(side);
++    const PriceLevel level{px, 0};
++    const auto pos = std::lower_bound(begin, end, level,
++        [side](const PriceLevel& a, const PriceLevel& b) {
++            if (a.empty()) {
++                return false;
++            }
++
++            if (b.empty()) {
++                return true;
++            }
++
++            if (side == Side::Buy) {
++                return a.px > b.px;
++            }
++
++            return a.px < b.px;
++        });
++
++    const std::size_t index = static_cast<std::size_t>(std::distance(begin, pos));
++    const bool found = (pos != end && pos->px == px);
++
++    return {found, index};
++}
++
+ } // namespace bybit
++
+diff --git a/src/bybit/bookbuilder.hpp b/src/bybit/bookbuilder.hpp
+index 23e5ccb..e594704 100644
+--- a/src/bybit/bookbuilder.hpp
++++ b/src/bybit/bookbuilder.hpp
+@@ -19,6 +19,7 @@ public:
+     void applyDelta(Side side, double px, double amt);
+ 
+ private:
++    std::pair<bool, std::size_t> findLevelIndex(Side side, double px);
+     Book<BYBIT_DEPTH>* book;
+ };
+ 
+-- 
+2.48.1.windows.1
+

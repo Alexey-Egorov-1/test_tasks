@@ -1,0 +1,122 @@
+Verdict: Yes, /mid level candidate/
+
+Overall: Good event bus implementation that shows solid C++ skills and correct understanding of the task.
+The orderbook bug review falls short of critical thresholds — several important bugs were missed.
+Given good event bus and positive results of the interview, I am ready to proceed
+
+================================================================================
+EVENT BUS
+================================================================================
+
+Correctly understood the task: implemented non-template SyncEventBus and AsyncEventBus classes that handle multiple event types via type erasure (std::type_index + void* casting).
+
+Positives:
+- Correct type erasure with std::type_index and std::function<void(const void*)>
+- RAII unsubscription via Subscription::UniquePtr (unique_ptr with destructor calling unsubscribe)
+- Lifetime-aware unsubscribe: Subscription holds weak_ptr<SubscriberStorage>, safely handles bus destruction before subscription
+- Thread safety via mutex + snapshot pattern (copy subscribers under lock, then iterate without lock)
+- Exception handling: catches callback exceptions, stores first, rethrows after all callbacks are processed
+- Code reuse between sync/async via BaseEventBus base class with base_subscribe/base_publish
+- Async bus uses single queue of std::function<void()> — preserves cross-type event ordering
+- dispatch() supports max_events parameter
+- static_assert on subscribe/publish constraints
+- Good CMake setup with proper target_include_directories and compile features
+- README documents design decisions and tradeoffs
+- Working example demonstrating both sync and async usage
+
+Negatives:
+- No unit tests (only example code)
+- Uses std::mutex instead of shared_mutex — snapshot() takes exclusive lock even though it's read-only. Could use shared_lock for better concurrency during publishing
+- Snapshot copies entire subscriber vector on every publish — could be optimized with copy-on-write or similar
+- AsyncEventBus::dispatch() does not catch exceptions from work_func() — if base_publish rethrows (because a callback threw), remaining queued events are not processed. This breaks the "all events get dispatched" guarantee for async
+- detail::GetTypeId is in global detail namespace instead of event_bus::detail
+- work_queue_mtx_ marked mutable but dispatch() is not const — unnecessary mutable
+- No namespace closing comments
+- Private inheritance from BaseEventBus (implicit with class keyword) — works correctly but could be more explicit
+
+The lifetime-aware weak_ptr pattern in Subscription is a thoughtful touch not seen in all candidates. The main gap is lack of tests and the async dispatch exception issue.
+
+================================================================================
+ORDERBOOK BUG REVIEW
+================================================================================
+
+Critical: 7 / 13 = 53.8% (threshold: 70%) — FAILED
+Warning: ~5 / 12.5 = ~40% (threshold: 50%) — FAILED
+Bonus: 1 / 7
+
+--- Critical scoring (max 13) ---
+
+[+0.5] OpenSSL dependency missing — FOUND (CMakeLists.txt #1)
+[+0.5] void main → int main — FOUND (main.cpp #1)
+[ 0  ] Missing semicolon after enum — NOT FOUND
+[ 0  ] std::format escaping — NOT FOUND
+[+1  ] Wrong this lifetime in Boost callbacks — FOUND (main.cpp #2: "temporary shared_ptr destroyed after run(), breaks async lifetime")
+[+1  ] Buffer not cleared — FOUND (client.cpp #7: "buffer must be consumed, otherwise accumulates")
+[ 0  ] Invalid ping_timer_ usage (expiration not updated) — NOT FOUND (mentioned magic number and cancel, but not the core expiration bug)
+[ 0  ] Buy/sell swap in applyDelta — NOT FOUND
+[+1  ] Unsigned loop always >= 0 — FOUND (bookbuilder.cpp #4: "potential infinite loop in insertion logic")
+[+1  ] ping_timer_ not cancelled on stop — FOUND (client.cpp #10)
+[+1  ] Subscribe sent instead of ping — FOUND (client.cpp #6: "Ping message must follow Bybit specification, not reuse subscribe payload")
+[+1  ] NaN comparison — FOUND (book.hpp #3)
+[ 0  ] No TLS certificate verification — NOT FOUND
+[ 0  ] No snapshot/delta type handling — NOT FOUND
+
+--- Warning scoring (max 12.5) ---
+
+[ 0  ] No readme/docs/tests — not mentioned
+[+0.5] Inconsistent naming — FOUND (book.hpp #7, bookbuilder.cpp #2)
+[+1  ] Double precision issues — FOUND (client.cpp #14, bookbuilder.hpp #2: epsilon comparison proposed → 1 point)
+[+0.5] target_include_directories — FOUND (CMakeLists.txt #3)
+[ 0  ] GLOB usage — not mentioned
+[ 0  ] No argv checks — not mentioned
+[ 0  ] Bad signal handling — not mentioned
+[+0.5] Missing <string_view> include — FOUND (constants #1)
+[ 0  ] Missing #pragma once in book.hpp — not mentioned
+[+0.5] enum → enum class — FOUND (book.hpp #1)
+[+0.5] C-style cast in shuffleLevels — FOUND (book.hpp #6)
+[ 0  ] Poor applyDelta interface — not mentioned
+[ 0  ] Useless inline in pxCmp — not mentioned
+[ 0  ] Missing explicit constructor — not mentioned
+[ 0  ] Magic constant 200 vs BYBIT_DEPTH — not mentioned directly
+[+0.5] using namespace in header — FOUND (client.hpp #2)
+[+0.5] Unnecessary copy in handleMessage — FOUND (client.cpp #11)
+[+0.5] Raw new → RAII — FOUND (client.hpp #4, bookbuilder.hpp #3)
+[ 0  ] [[nodiscard]] / likely / unlikely — not mentioned
+[ 0  ] Binary search for orderbook — not mentioned
+
+--- Bonus scoring (max 7) ---
+
+[+1  ] Ping timer period too large — FOUND (client.cpp #1: "larger than Bybit recommended 20s")
+[ 0  ] No websocket error/reconnection handling — not found as a coherent point
+[ 0  ] Wrong delta application order — NOT FOUND
+
+--- Additional findings (not in rubric, no extra credit per rules but noted) ---
+
+Nikolay found several additional minor issues: unused http alias, on_error should take string_view, topic format in constants, IPv4/IPv6 choice, pre-decrement pattern, double JSON lookup, const auto& in loops, BookBuilder templating, clear inline, unused <cmath> include, compiler flags. These show attentiveness to code quality but are all stylistic/minor and don't compensate for missed critical bugs.
+
+--- Key misses ---
+
+Most concerning misses:
+- Buy/sell swap (1pt critical) — a major logic bug
+- Snapshot/delta handling (2pt critical) — the most valuable critical item
+- No TLS cert verification (1pt critical) — security issue
+- Missing semicolon (0.5pt critical) — should be trivially found
+- std::format escaping (0.5pt critical) — should be found with careful code reading
+
+================================================================================
+SUMMARY
+================================================================================
+
+The event bus demonstrates genuine C++ competence: correct type erasure, thoughtful lifetime management, RAII patterns, proper separation of concerns. This part alone would support a positive verdict.
+
+However, the orderbook review is clearly insufficient. Critical score of 54% is well below the 70% threshold — missed 5 critical items including the 2-point snapshot/delta handling and the buy/sell swap. Warning score of 40% is also below the 50% threshold. The candidate found many stylistic issues but missed several important logic and security bugs.
+
+Comparing to other candidates:
+- Eugene (Yes): Critical 70%, Warning 32%, strong event bus — passed critical threshold
+- Kirill (Yes): Critical 85%, Warning 32%, clean event bus — clearly passed
+- Ilya (No): Critical 46%, Warning 16%, nice event bus — similar pattern to Nikolay but worse orderbook
+- Djordje (No): Critical 65%, Warning 12% — similar range to Nikolay
+
+Nikolay's overall profile is similar to Ilya's: a well-made event bus paired with an insufficient bug review. The verdict follows the same pattern: No.
+
+Would reconsider if the candidate could demonstrate stronger analytical/debugging skills in a follow-up conversation.

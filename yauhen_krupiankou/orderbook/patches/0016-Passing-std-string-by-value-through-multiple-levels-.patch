@@ -1,0 +1,49 @@
+From b90171c695da0821f2d02b5bdda5a66c7365841d Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 18:22:57 +0100
+Subject: [PATCH 16/49] Passing std::string by value through multiple levels of
+ function calls is inefficient. Use const std::string&, std::string_view, or
+ std::move instead
+
+---
+ src/bybit/client.cpp | 2 +-
+ src/bybit/client.hpp | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 727205c..39d4d7a 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -170,7 +170,7 @@ void Client::on_close(beast::error_code ec)
+     on_done_();
+ }
+ 
+-void Client::handleMessage(std::string message)
++void Client::handleMessage(std::string_view message)
+ {
+     auto js = json::parse(message);
+     if (!js.contains("topic"))
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index cce250e..6e81a9a 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -8,6 +8,7 @@
+ 
+ #include <functional>
+ #include <string>
++#include <string_view>
+ 
+ #include "bookbuilder.hpp"
+ #include "constants.hpp"
+@@ -39,7 +40,7 @@ private:
+     void on_error(beast::error_code ec, char const* what);
+     void on_ping_timer(beast::error_code ec);
+ 
+-    void handleMessage(std::string message);
++    void handleMessage(std::string_view message);
+ 
+ private:
+     ip::tcp::resolver resolver_;
+-- 
+2.48.1.windows.1
+

@@ -1,0 +1,25 @@
+From 3fef86374907de997b2a534579fc1108979c2272 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 15:58:58 +0100
+Subject: [PATCH 04/49] Wrong format string. Curly braces are not escaped
+
+---
+ src/bybit/client.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 4b19aa9..33357ea 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -20,7 +20,7 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages):
+     num_messages_(messages)
+ {
+     topic_ = std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH);
+-    subscribe_msg_ = std::format(R"({"op": "subscribe", "args": ["{}"]})", topic_);
++    subscribe_msg_ = std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_);
+     builder_ = new Bookbuilder(&book_);
+ }
+ 
+-- 
+2.48.1.windows.1
+

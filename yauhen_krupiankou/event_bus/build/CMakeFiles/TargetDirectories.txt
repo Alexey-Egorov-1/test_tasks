@@ -1,0 +1,3 @@
+/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/event_bus.dir
+/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/edit_cache.dir
+/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,34 @@
+From 86f3f7ff584aa0955b33b9526fcf4daa317fad03 Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sat, 13 Dec 2025 02:33:13 +0100
+Subject: [PATCH 29/49] Side has to be enum class
+
+---
+ src/book.hpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index f76eed0..0c347f8 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -4,7 +4,7 @@
+ 
+ #include <cmath>
+ 
+-enum Side {
++enum class Side {
+     Buy = 0,
+     Sell = 1
+ };
+@@ -48,7 +48,7 @@ public:
+ 
+     PriceLevel& level(Side side, size_t l)
+     {
+-        return side == Buy ? bidLevelsArr[l] : askLevelsArr[l];
++        return side == Side::Buy ? bidLevelsArr[l] : askLevelsArr[l];
+     }
+ 
+     void deleteLevel(Side side, size_t lvlIdx)
+-- 
+2.48.1.windows.1
+

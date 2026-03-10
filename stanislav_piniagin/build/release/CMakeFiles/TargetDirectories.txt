@@ -1,0 +1,6 @@
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/CMakeFiles/EventBusTask.dir
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/CMakeFiles/edit_cache.dir
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/CMakeFiles/rebuild_cache.dir
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/EventBusLib/CMakeFiles/EventBusLib.dir
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/EventBusLib/CMakeFiles/edit_cache.dir
+/home/developer/Eqvilent/test-tasks/stanislav_piniagin/build/release/EventBusLib/CMakeFiles/rebuild_cache.dir

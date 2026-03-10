@@ -1,0 +1,22 @@
+From d232143e2edf55212172fb41ba11273f98533fc2 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:34:08 +0100
+Subject: [PATCH 30/49] Missing #pragma once
+
+---
+ src/book.hpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 0c347f8..c1bc7e9 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -1,3 +1,5 @@
++#pragma once
++
+ #include <array>
+ #include <limits>
+ #include <cstring>
+-- 
+2.48.1.windows.1
+

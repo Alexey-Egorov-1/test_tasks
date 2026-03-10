@@ -1,0 +1,34 @@
+From 57eb81cca5a155e350a748f42657a6e95828f181 Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Fri, 12 Dec 2025 17:21:55 +0100
+Subject: [PATCH 08/49] Global io_context. Should be local to main
+
+---
+ src/main.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/main.cpp b/src/main.cpp
+index 99069f8..cb67c43 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -3,8 +3,6 @@
+ 
+ #include <boost/asio/signal_set.hpp>
+ 
+-net::io_context ioc;
+-
+ int main(int argc, char** argv)
+ {
+     if (argc != 2) {
+@@ -12,6 +10,8 @@ int main(int argc, char** argv)
+         return 1;
+     }
+ 
++    net::io_context ioc;
++
+     net::signal_set signals(ioc, SIGINT, SIGTERM);
+     signals.async_wait([&]([[maybe_unused]] boost::system::error_code ec, [[maybe_unused]] int signo) {
+         ioc.stop();
+-- 
+2.48.1.windows.1
+

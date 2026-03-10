@@ -1,0 +1,67 @@
+From 88d2cbb778ad831ef12fbbdb1b1e10fd1fd03721 Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sat, 13 Dec 2025 17:22:33 +0100
+Subject: [PATCH 36/49] Local variable can be const
+
+---
+ src/bybit/bookbuilder.cpp |  2 +-
+ src/bybit/client.cpp      | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index 90fa14a..715d313 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -25,7 +25,7 @@ void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
+             continue;
+         }
+         // +1 if existing level better than 'px', 0 if same, -1 if existing level is worse than 'px'
+-        int px_cmp = (side == Side::Buy) ? pxCmp(lvl.px, px) : pxCmp(px, lvl.px);
++        const int px_cmp = (side == Side::Buy) ? pxCmp(lvl.px, px) : pxCmp(px, lvl.px);
+ 
+         if (px_cmp == 0) { // existing level is at price 'px'; shift the rest of the book up (and clear out last level)
+             lvl.px = px;
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index c2065d5..1ed347d 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -27,7 +27,7 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+ void Client::run()
+ {
+     if (!SSL_set_tlsext_host_name(ws_.next_layer().native_handle(), BYBIT_HOST.data())) {
+-        beast::error_code ec{static_cast<int>(::ERR_get_error()), net::error::get_ssl_category()};
++        const beast::error_code ec{static_cast<int>(::ERR_get_error()), net::error::get_ssl_category()};
+         std::cerr << ec.message() << "\n";
+         return;
+     }
+@@ -147,7 +147,7 @@ void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
+         return;
+     }
+ 
+-    std::string message = beast::buffers_to_string(buffer_.data());
++    const std::string message = beast::buffers_to_string(buffer_.data());
+     buffer_.consume(buffer_.size());
+ 
+     handleMessage(message);
+@@ -185,14 +185,14 @@ void Client::handleMessage(std::string_view message)
+     }
+ 
+     for (auto& kv: js["data"]["a"]) {
+-        double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+-        double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
++        const double px = std::stod(kv[0].get<nlohmann::json::string_t>());
++        const double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+         builder_.applyDelta(Side::Sell, px, amt, amt == 0);
+     }
+ 
+     for (auto& kv: js["data"]["b"]) {
+-        double px = std::stod(kv[0].get<nlohmann::json::string_t>());
+-        double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
++        const double px = std::stod(kv[0].get<nlohmann::json::string_t>());
++        const double amt = std::stod(kv[1].get<nlohmann::json::string_t>());
+         builder_.applyDelta(Side::Buy, px, amt, amt == 0);
+     }
+ 
+-- 
+2.48.1.windows.1
+

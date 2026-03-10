@@ -1,0 +1,46 @@
+Nikolay is Yes
+I would propose to give him event bus + order book
+
+The candidate prepared for the interview well enough, he read information about HFT and about our company.
+He is comfortable in communication, has a clear vision of what he wants as a professional.
+I asked him what my team does in his opinion. He had an interview with spectrum before and he knows the difference between us and them quite clearly.
+He understands that my team isn’t about research, he doesn’t have any interest in research.
+If he joins the company, he would like to improve his skills in concurrency, he thinks it’s his weak area.
+His vision for 5 years n is that he wants to grow his hard skills, become a very advanced software developer, or, grow to a tech lead direction.
+That’s he isn’t interested in managing people
+As for mistakes, one time he added one new data format and broke the whole communication channel because of that.
+I feel that he didn’t make any deep conclusions from this experience, just fixing, covering with tests more, reviewing MRs more decently, etc.
+However, in his previous companies there were no culture of shaming which is good.
+I explain to him that in our company we try to implement processes that would make it impossible to make the same mistake in the future
+
+
+
+Answered:
+
+O(1)/O(N) in push_back
+Copy/move constructor in vector
+Virtual function internals and complexity
+std::map/std::unordered_map complexities
+std::unordered_map internals # had difficulties answering the question but finally gave a correct answer
+Docker # has working experience, understands how it works in general
+The task about multithreading # took a right approach to solve the task but I had to point to his mistakes two times
+
+
+
+
+Not answered:
+
+std::function - type erasure implementation 
+CRTP # mentioned it by himself by doesn’t have a clear understanding of how it works, I believe that he saw it in prod but he just forgot
+wc -l # doesn’t have a clear knowledge of fd <-> file description <-> inode scheme
+
+
+
+
+Didn’t ask:
+• Synchronous and asynchronous logging and their difference
+• Buffering and synchronization in Linux (O_DIRECT/O_SYNC/page cache/dirty_ratio/dirty_background_ratio)
+• Market data transmission from reader to writer
+
+He had a lot of questions at the end.
+

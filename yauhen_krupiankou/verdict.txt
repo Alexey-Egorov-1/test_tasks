@@ -1,0 +1,31 @@
+Yauhen is Yes /mid/sen level candidate/
+Event bus:
+The Sync solution is OK for the level of the candidate. As for Async solution, I don't really like it because it feels overcomplicated.
+The code compiles. The candidate hides different types of functions for different types with polymorphism (non-template base class)
+
+Advantages:
+
+The candidate uses modern C++ features in correct places (the code doesn't compile with libc++, only with libstdc++): concepts, std::forward, std::move_only_function , etc.
+The candidate understood the test task in a correct way
+The candidate implements a possibility to unsubscribe
+CMakeLists.txt is provided to build the project, no corrections were needed to build the project
+Decent description with the motivation of different design choices
+The solution provides thread-safety
+
+
+Disadvantages:
+
+Not the most efficient way of publishing an event (mutexes), it's more efficient to use std::atomic<std::shared_ptr>
+The candidate doesn't process the case when callback throws an exception 
+I feel that bool publish(const TEvent& event) const isn't exactly thread-safe because 
+Tests don't look like tests. It's unclear which output is successful and which output is unsuccessful
+I think it would be better to reuse the code between Sync and Async bus, I don't think that differences that prevented that were really worth it
+Doesn't use ID for callbacks, which makes operations with them less efficient
+The async event bus solution is overcomplicated, it's hard to understand the intentions of the author
+Viktor Torgunakov  [2:02 PM]
+Order book: success!
+
+Critical: 10 / 13 = 77% (raw: 0.5 + 0.5. + 0.5 + 0.5 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + _ +  _)
+Warning: 9 / 12.5 = 72% (raw: _ + 0.5 + 2 + _ + 0.5 + 0.5 + 1 + 0.5 + 0.5 + 0.5 + 0.5 + _ + _ + 0.5 + 0.5 + 0.5 + 0.5 + _ + _ + 0.5)
+Bonus: 1 / 7 = 14% (raw: 1 + _ + _)
+

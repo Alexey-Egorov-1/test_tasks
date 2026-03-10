@@ -1,0 +1,24 @@
+From 69f201d48de2efdf0f6f0e76e92f91633eb47678 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 22:57:20 +0100
+Subject: [PATCH 17/49] Redundant private access specifier
+
+---
+ src/bybit/client.hpp | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index 6e81a9a..58dbc64 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -42,7 +42,6 @@ private:
+ 
+     void handleMessage(std::string_view message);
+ 
+-private:
+     ip::tcp::resolver resolver_;
+     websocket::stream<ssl::stream<beast::tcp_stream>> ws_;
+     std::move_only_function<void()> on_done_;
+-- 
+2.48.1.windows.1
+

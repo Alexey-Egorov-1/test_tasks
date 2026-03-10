@@ -1,0 +1,27 @@
+From 834952b26d31613f229fc8aae562c57394bc13f1 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 17:22:47 +0100
+Subject: [PATCH 09/49] Infinite loop. idx >= 0 is always true for unsigned idx
+
+---
+ src/bybit/bookbuilder.cpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index 6cb6da5..ca25f18 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -17,7 +17,9 @@ void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
+ {
+     int insertIdx = 0;
+ 
+-    for (auto idx = book->depth() - 1; idx >= 0; idx--) {
++    size_t idx = book->depth();
++    while(idx > 0) {
++        --idx;
+         auto& lvl = book->level(side, idx);
+         if (lvl.empty()) {
+             continue;
+-- 
+2.48.1.windows.1
+

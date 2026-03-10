@@ -1,0 +1,53 @@
+From a4215579172b5f1687abde3adf7f77b3dbd6bccf Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 21:07:41 +0100
+Subject: [PATCH 49/49] Annotate unused parameters with [[maybe_unused]]
+ attribute or comment to avoid compiler warnings
+
+---
+ src/bybit/client.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 4d7c182..e625769 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -58,7 +58,7 @@ void Client::on_resolve(beast::error_code ec, ip::tcp::resolver::results_type re
+                 shared_from_this()));
+ }
+ 
+-void Client::on_connect(beast::error_code ec, ip::tcp::resolver::results_type::endpoint_type ep)
++void Client::on_connect(beast::error_code ec, [[maybe_unused]] ip::tcp::resolver::results_type::endpoint_type ep)
+ {
+     if (ec) {
+         on_error(ec, "connect");
+@@ -100,7 +100,7 @@ void Client::on_handshake(beast::error_code ec)
+                 shared_from_this()));
+ }
+ 
+-void Client::on_write_subscribe(beast::error_code ec, std::size_t bytes_transferred)
++void Client::on_write_subscribe(beast::error_code ec, [[maybe_unused]] std::size_t bytes_transferred)
+ {
+     if (ec) {
+         on_error(ec, "write_subscribe");
+@@ -128,7 +128,7 @@ void Client::on_ping_timer(beast::error_code ec)
+                 shared_from_this()));
+ }
+ 
+-void Client::on_write_ping(beast::error_code ec, std::size_t bytes_transferred)
++void Client::on_write_ping(beast::error_code ec, [[maybe_unused]] std::size_t bytes_transferred)
+ {
+     if (ec) {
+         if (ec != net::error::operation_aborted){
+@@ -140,7 +140,7 @@ void Client::on_write_ping(beast::error_code ec, std::size_t bytes_transferred)
+     pingLater();
+ }
+ 
+-void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
++void Client::on_read(beast::error_code ec, [[maybe_unused]] std::size_t bytes_transferred)
+ {
+     if (ec) {
+         on_error(ec, "read");
+-- 
+2.48.1.windows.1
+

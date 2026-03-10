@@ -1,0 +1,127 @@
+From 717c4ff4ed03f7c6063030f66fa7ea023ef160b0 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Fri, 12 Dec 2025 15:59:40 +0100
+Subject: [PATCH 05/49] Callbacks may be called after Client destruction.
+ Client should inherit std::enable_shared_from_this<Client> and use
+ shared_from_this for callbacks.
+
+---
+ src/bybit/client.cpp | 24 ++++++++++++------------
+ src/bybit/client.hpp |  2 +-
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 33357ea..ca326cf 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -41,7 +41,7 @@ void Client::run()
+ 
+     resolver_.async_resolve(BYBIT_HOST, BYBIT_PORT, beast::bind_front_handler(
+                 &Client::on_resolve,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_error(beast::error_code ec, char const* what)
+@@ -59,7 +59,7 @@ void Client::on_resolve(beast::error_code ec, tcp::resolver::results_type result
+ 
+     beast::get_lowest_layer(ws_).async_connect(results, beast::bind_front_handler(
+                 &Client::on_connect,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_connect(beast::error_code ec, tcp::resolver::results_type::endpoint_type ep)
+@@ -69,10 +69,10 @@ void Client::on_connect(beast::error_code ec, tcp::resolver::results_type::endpo
+     }
+ 
+     beast::get_lowest_layer(ws_).expires_after(std::chrono::seconds(30));
+- 
++
+     ws_.next_layer().async_handshake(ssl::stream_base::client, beast::bind_front_handler(
+                 &Client::on_ssl_handshake,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_ssl_handshake(beast::error_code ec)
+@@ -87,7 +87,7 @@ void Client::on_ssl_handshake(beast::error_code ec)
+ 
+     ws_.async_handshake(BYBIT_HOST, BYBIT_ENDPOINT, beast::bind_front_handler(
+                 &Client::on_handshake,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_handshake(beast::error_code ec)
+@@ -98,7 +98,7 @@ void Client::on_handshake(beast::error_code ec)
+ 
+     ws_.async_write(net::buffer(subscribe_msg_), beast::bind_front_handler(
+                 &Client::on_write_subscribe,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_write_subscribe(beast::error_code ec, std::size_t bytes_transferred)
+@@ -109,11 +109,11 @@ void Client::on_write_subscribe(beast::error_code ec, std::size_t bytes_transfer
+ 
+     ping_timer_.async_wait(beast::bind_front_handler(
+                 &Client::on_ping_timer,
+-                this));
++                shared_from_this()));
+ 
+     ws_.async_read(buffer_, beast::bind_front_handler(
+                 &Client::on_read,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_ping_timer(beast::error_code ec)
+@@ -124,7 +124,7 @@ void Client::on_ping_timer(beast::error_code ec)
+ 
+     ws_.async_write(net::buffer(subscribe_msg_), beast::bind_front_handler(
+                 &Client::on_write_ping,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_write_ping(beast::error_code ec, std::size_t bytes_transferred)
+@@ -135,7 +135,7 @@ void Client::on_write_ping(beast::error_code ec, std::size_t bytes_transferred)
+ 
+     ping_timer_.async_wait(beast::bind_front_handler(
+                 &Client::on_ping_timer,
+-                this));
++                shared_from_this()));
+ }
+ 
+ void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
+@@ -152,11 +152,11 @@ void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
+     if (num_messages_ > 0) {
+         ws_.async_read(buffer_, beast::bind_front_handler(
+                     &Client::on_read,
+-                    this));
++                    shared_from_this()));
+     } else {
+         ws_.async_close(websocket::close_code::normal, beast::bind_front_handler(
+                     &Client::on_close,
+-                    this));
++                    shared_from_this()));
+     }
+ }
+ 
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index ad87d34..f0a31db 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -20,7 +20,7 @@ using namespace boost::asio::ip;
+ 
+ namespace bybit {
+ 
+-class Client {
++class Client : public std::enable_shared_from_this<Client> {
+ public:
+     Client(net::io_context& ioc, ssl::context& ctx, int messages);
+     ~Client();
+-- 
+2.48.1.windows.1
+

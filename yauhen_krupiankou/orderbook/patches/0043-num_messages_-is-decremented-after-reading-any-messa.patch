@@ -1,0 +1,72 @@
+From 535194aaf5f389f2079a41d0d03146353d0afc9b Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sun, 14 Dec 2025 14:40:06 +0100
+Subject: [PATCH 43/49] num_messages_ is decremented after reading any message,
+ including non- data messages
+
+---
+ src/bybit/client.cpp | 13 ++++++++-----
+ src/bybit/client.hpp |  2 +-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 3461c4c..ae2bb43 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -151,9 +151,10 @@ void Client::on_read(beast::error_code ec, std::size_t bytes_transferred)
+     const std::string message = beast::buffers_to_string(buffer_.data());
+     buffer_.consume(buffer_.size());
+ 
+-    handleMessage(message);
++    if(handleMessage(message)){
++        num_messages_--;
++    }
+ 
+-    num_messages_--;
+     if (num_messages_ > 0) {
+         ws_.async_read(buffer_, beast::bind_front_handler(
+                     &Client::on_read,
+@@ -175,15 +176,15 @@ void Client::on_close(beast::error_code ec)
+     on_done_();
+ }
+ 
+-void Client::handleMessage(std::string_view message)
++bool Client::handleMessage(std::string_view message)
+ {
+     auto js = json::parse(message);
+     if (!js.contains("topic")) {
+-        return;
++        return false;
+     }
+ 
+     if (js["topic"] != topic_) {
+-        return;
++        return false;
+     }
+ 
+     for (auto& kv: js["data"]["a"]) {
+@@ -200,6 +201,8 @@ void Client::handleMessage(std::string_view message)
+ 
+     std::print("{} ({}) | {} ({})\n", book_.level(Side::Buy, 0).px, book_.level(Side::Buy, 0).amt,
+             book_.level(Side::Sell, 0).px, book_.level(Side::Sell, 0).amt);
++
++    return true;
+ }
+ 
+ void Client::pingLater()
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index 7b84de5..039f76b 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -39,7 +39,7 @@ private:
+     void on_error(beast::error_code ec, char const* what);
+     void on_ping_timer(beast::error_code ec);
+ 
+-    void handleMessage(std::string_view message);
++    bool handleMessage(std::string_view message);
+     void pingLater();
+ 
+     ip::tcp::resolver resolver_;
+-- 
+2.48.1.windows.1
+

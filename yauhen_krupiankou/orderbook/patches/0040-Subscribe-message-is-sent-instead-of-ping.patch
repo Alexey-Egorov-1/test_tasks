@@ -1,0 +1,46 @@
+From 2ab387af90acc9fb5859ded176c391f604f2c16a Mon Sep 17 00:00:00 2001
+From: "evgeny.krupenkov" <evgeny.krupenkov@playrix.com>
+Date: Sun, 14 Dec 2025 13:57:05 +0100
+Subject: [PATCH 40/49] Subscribe message is sent instead of ping
+
+---
+ src/bybit/client.cpp | 3 ++-
+ src/bybit/client.hpp | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/bybit/client.cpp b/src/bybit/client.cpp
+index 2fd2cdd..d25c49e 100644
+--- a/src/bybit/client.cpp
++++ b/src/bybit/client.cpp
+@@ -19,6 +19,7 @@ Client::Client(net::io_context& ioc, ssl::context& ctx, int messages, std::move_
+     ping_timer_(net::make_strand(ioc), boost::asio::chrono::seconds(20)),
+     topic_(std::format("orderbook.{}.BTCUSDT", BYBIT_DEPTH)),
+     subscribe_msg_(std::format(R"({{"op": "subscribe", "args": ["{}"]}})", topic_)),
++    ping_msg_(R"({"op":"ping"})"),
+     num_messages_(messages),
+     builder_(&book_)
+ {
+@@ -123,7 +124,7 @@ void Client::on_ping_timer(beast::error_code ec)
+         return;
+     }
+ 
+-    ws_.async_write(net::buffer(subscribe_msg_), beast::bind_front_handler(
++    ws_.async_write(net::buffer(ping_msg_), beast::bind_front_handler(
+                 &Client::on_write_ping,
+                 shared_from_this()));
+ }
+diff --git a/src/bybit/client.hpp b/src/bybit/client.hpp
+index ea9ed53..a2c9dd7 100644
+--- a/src/bybit/client.hpp
++++ b/src/bybit/client.hpp
+@@ -48,6 +48,7 @@ private:
+     beast::flat_buffer buffer_;
+     std::string topic_;
+     std::string subscribe_msg_;
++    std::string ping_msg_;
+     int num_messages_;
+ 
+     Book<BYBIT_DEPTH> book_;
+-- 
+2.48.1.windows.1
+

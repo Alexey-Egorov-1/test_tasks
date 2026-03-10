@@ -1,0 +1,604 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineSystem.cmake:205 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Darwin - 23.6.0 - x86_64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/local/bin/gcc-15 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/3.30.2/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /usr/local/bin/g++-15 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/3.30.2/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay"
+      binary: "/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay'
+        
+        Run Build Command(s): /usr/local/Cellar/cmake/3.30.2/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_30859/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_30859.dir/build.make CMakeFiles/cmTC_30859.dir/build
+        Building C object CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o
+        /usr/local/bin/gcc-15   -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk   -v -Wl,-v -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -c /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/usr/local/bin/gcc-15
+        Target: x86_64-apple-darwin23
+        Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c,c++,objc,obj-c++,fortran,m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (Homebrew GCC 15.2.0) 
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/'
+         /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/cc1 -quiet -v -iprefix /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/ -D__DYNAMIC__ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCCompilerABI.c -fPIC -quiet -dumpdir CMakeFiles/cmTC_30859.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mmacosx-version-min=14.0.0 -mtune=core2 -version -o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s
+        GNU C23 (Homebrew GCC 15.2.0) version 15.2.0 (x86_64-apple-darwin23)
+        	compiled by GNU C version 15.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/local/include"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed"
+        ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/Library/Frameworks"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed
+         /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks
+        End of search list.
+        Compiler executable checksum: b93881345803be57d05b5cf07dc751f5
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/'
+         as -arch x86_64 -v -mmacosx-version-min=14.0 -mllvm -x86-pad-for-align=false -force_cpusubtype_ALL -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s
+        Apple clang version 15.0.0 (clang-1500.3.9.4)
+        Target: x86_64-apple-darwin23.6.0
+        Thread model: posix
+        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1as -triple x86_64-apple-macosx14.0.0 -filetype obj -main-file-name cce9R8nc.s -target-cpu penryn -fdebug-compilation-dir=/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay -dwarf-debug-producer "Apple clang version 15.0.0 (clang-1500.3.9.4)" -dwarf-version=4 -mrelocation-model pic --mrelax-relocations -mllvm -x86-pad-for-align=false -mllvm -disable-aligned-alloc-awareness=1 -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s
+        COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/
+        LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_30859
+        /usr/local/Cellar/cmake/3.30.2/bin/cmake -E cmake_link_script CMakeFiles/cmTC_30859.dir/link.txt --verbose=1
+        /usr/local/bin/gcc-15  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names  -v -Wl,-v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -o cmTC_30859
+        Using built-in specs.
+        COLLECT_GCC=/usr/local/bin/gcc-15
+        COLLECT_LTO_WRAPPER=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/lto-wrapper
+        Target: x86_64-apple-darwin23
+        Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c,c++,objc,obj-c++,fortran,m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (Homebrew GCC 15.2.0) 
+        COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/
+        LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'cmTC_30859' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-mtune=core2' '-dumpdir' 'cmTC_30859.'
+         /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2 -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_30859 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        collect2 version 15.2.0
+        /usr/bin/ld -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_30859 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        @(#)PROGRAM:ld PROJECT:ld-1053.12
+        BUILD 15:44:24 Feb  3 2024
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+        will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m armv7em
+        LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
+        TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.3.2.2)
+        Library search paths:
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift
+        Framework search paths:
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:113 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Effective list of requested architectures (possibly empty)  : ""
+      Effective list of architectures found in the ABI info binary: "x86_64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        end of search list found
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        implicit include dirs: [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/local/Cellar/cmake/3.30.2/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_30859/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_30859.dir/build.make CMakeFiles/cmTC_30859.dir/build]
+        ignore line: [Building C object CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/local/bin/gcc-15   -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk   -v -Wl -v -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -c /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/local/bin/gcc-15]
+        ignore line: [Target: x86_64-apple-darwin23]
+        ignore line: [Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c c++ objc obj-c++ fortran m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (Homebrew GCC 15.2.0) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/']
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/cc1 -quiet -v -iprefix /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/ -D__DYNAMIC__ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCCompilerABI.c -fPIC -quiet -dumpdir CMakeFiles/cmTC_30859.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mmacosx-version-min=14.0.0 -mtune=core2 -version -o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s]
+        ignore line: [GNU C23 (Homebrew GCC 15.2.0) version 15.2.0 (x86_64-apple-darwin23)]
+        ignore line: [	compiled by GNU C version 15.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed"]
+        ignore line: [ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/Library/Frameworks"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: b93881345803be57d05b5cf07dc751f5]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/']
+        ignore line: [ as -arch x86_64 -v -mmacosx-version-min=14.0 -mllvm -x86-pad-for-align=false -force_cpusubtype_ALL -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s]
+        ignore line: [Apple clang version 15.0.0 (clang-1500.3.9.4)]
+        ignore line: [Target: x86_64-apple-darwin23.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1as -triple x86_64-apple-macosx14.0.0 -filetype obj -main-file-name cce9R8nc.s -target-cpu penryn -fdebug-compilation-dir=/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-NprUay -dwarf-debug-producer "Apple clang version 15.0.0 (clang-1500.3.9.4)" -dwarf-version=4 -mrelocation-model pic --mrelax-relocations -mllvm -x86-pad-for-align=false -mllvm -disable-aligned-alloc-awareness=1 -o CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//cce9R8nc.s]
+        ignore line: [COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/]
+        ignore line: [LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_30859]
+        ignore line: [/usr/local/Cellar/cmake/3.30.2/bin/cmake -E cmake_link_script CMakeFiles/cmTC_30859.dir/link.txt --verbose=1]
+        ignore line: [/usr/local/bin/gcc-15  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -Wl -search_paths_first -Wl -headerpad_max_install_names  -v -Wl -v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -o cmTC_30859]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/local/bin/gcc-15]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/lto-wrapper]
+        ignore line: [Target: x86_64-apple-darwin23]
+        ignore line: [Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c c++ objc obj-c++ fortran m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (Homebrew GCC 15.2.0) ]
+        ignore line: [COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/]
+        ignore line: [LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'cmTC_30859' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-mtune=core2' '-dumpdir' 'cmTC_30859.']
+        link line: [ /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2 -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_30859 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+          arg [/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [x86_64] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk] ==> ignore
+          arg [-macos_version_min] ==> ignore
+          arg [14.0.0] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_30859] ==> ignore
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc]
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..]
+          arg [-lemutls_w] ==> lib [emutls_w]
+          arg [-lheapt_w] ==> lib [heapt_w]
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lSystem] ==> lib [System]
+          arg [-no_compact_unwind] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [@loader_path] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current] ==> ignore
+        ignore line: [collect2 version 15.2.0]
+        ignore line: [/usr/bin/ld -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_30859 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_30859.dir/CMakeCCompilerABI.c.o -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        linker tool for 'C': /usr/bin/ld
+        Library search paths: [;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        Framework search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        remove lib [System]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        collapse framework dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        implicit libs: [emutls_w;heapt_w;gcc]
+        implicit objs: []
+        implicit dirs: [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        implicit fwks: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/bin/ld" "-v"
+      @(#)PROGRAM:ld PROJECT:ld-1053.12
+      BUILD 15:44:24 Feb  3 2024
+      configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+      will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m armv7em
+      LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
+      TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.3.2.2)
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83"
+      binary: "/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83'
+        
+        Run Build Command(s): /usr/local/Cellar/cmake/3.30.2/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_4f2f4/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_4f2f4.dir/build.make CMakeFiles/cmTC_4f2f4.dir/build
+        Building CXX object CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/local/bin/g++-15   -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk   -v -Wl,-v -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/usr/local/bin/g++-15
+        Target: x86_64-apple-darwin23
+        Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c,c++,objc,obj-c++,fortran,m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (Homebrew GCC 15.2.0) 
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/'
+         /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/cc1plus -quiet -v -iprefix /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/ -D__DYNAMIC__ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCXXCompilerABI.cpp -fPIC -quiet -dumpdir CMakeFiles/cmTC_4f2f4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mmacosx-version-min=14.0.0 -mtune=core2 -version -o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s
+        GNU C++17 (Homebrew GCC 15.2.0) version 15.2.0 (x86_64-apple-darwin23)
+        	compiled by GNU C version 15.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/local/include"
+        ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed"
+        ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/Library/Frameworks"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include
+         /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed
+         /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks
+        End of search list.
+        Compiler executable checksum: d4a53878e929cc7c8dcf61b46c98fa7c
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/'
+         as -arch x86_64 -v -mmacosx-version-min=14.0 -mllvm -x86-pad-for-align=false -force_cpusubtype_ALL -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s
+        Apple clang version 15.0.0 (clang-1500.3.9.4)
+        Target: x86_64-apple-darwin23.6.0
+        Thread model: posix
+        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1as -triple x86_64-apple-macosx14.0.0 -filetype obj -main-file-name ccEwVhiD.s -target-cpu penryn -fdebug-compilation-dir=/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83 -dwarf-debug-producer "Apple clang version 15.0.0 (clang-1500.3.9.4)" -dwarf-version=4 -mrelocation-model pic --mrelax-relocations -mllvm -x86-pad-for-align=false -mllvm -disable-aligned-alloc-awareness=1 -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s
+        COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/
+        LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_4f2f4
+        /usr/local/Cellar/cmake/3.30.2/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f2f4.dir/link.txt --verbose=1
+        /usr/local/bin/g++-15  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names  -v -Wl,-v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_4f2f4
+        Using built-in specs.
+        COLLECT_GCC=/usr/local/bin/g++-15
+        COLLECT_LTO_WRAPPER=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/lto-wrapper
+        Target: x86_64-apple-darwin23
+        Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c,c++,objc,obj-c++,fortran,m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (Homebrew GCC 15.2.0) 
+        COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/
+        LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../
+        COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'cmTC_4f2f4' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'cmTC_4f2f4.'
+         /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2 -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_4f2f4 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lgcc_s.1.1 -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        collect2 version 15.2.0
+        /usr/bin/ld -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_4f2f4 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lgcc_s.1.1 -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        @(#)PROGRAM:ld PROJECT:ld-1053.12
+        BUILD 15:44:24 Feb  3 2024
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+        will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m armv7em
+        LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
+        TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.3.2.2)
+        Library search paths:
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc
+        	/usr/local/Cellar/gcc/15.2.0/lib/gcc/current
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift
+        Framework search paths:
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:113 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Effective list of requested architectures (possibly empty)  : ""
+      Effective list of architectures found in the ABI info binary: "x86_64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15]
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23]
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward]
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+          add: [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        end of search list found
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15] ==> [/usr/local/Cellar/gcc/15.2.0/include/c++/15]
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23] ==> [/usr/local/Cellar/gcc/15.2.0/include/c++/15/x86_64-apple-darwin23]
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward] ==> [/usr/local/Cellar/gcc/15.2.0/include/c++/15/backward]
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+        collapse include dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        implicit include dirs: [/usr/local/Cellar/gcc/15.2.0/include/c++/15;/usr/local/Cellar/gcc/15.2.0/include/c++/15/x86_64-apple-darwin23;/usr/local/Cellar/gcc/15.2.0/include/c++/15/backward;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/local/Cellar/cmake/3.30.2/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_4f2f4/fast]
+        ignore line: [/Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_4f2f4.dir/build.make CMakeFiles/cmTC_4f2f4.dir/build]
+        ignore line: [Building CXX object CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/local/bin/g++-15   -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk   -v -Wl -v -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -c /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/local/bin/g++-15]
+        ignore line: [Target: x86_64-apple-darwin23]
+        ignore line: [Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c c++ objc obj-c++ fortran m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (Homebrew GCC 15.2.0) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/']
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/cc1plus -quiet -v -iprefix /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/ -D__DYNAMIC__ -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk /usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeCXXCompilerABI.cpp -fPIC -quiet -dumpdir CMakeFiles/cmTC_4f2f4.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mmacosx-version-min=14.0.0 -mtune=core2 -version -o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s]
+        ignore line: [GNU C++17 (Homebrew GCC 15.2.0) version 15.2.0 (x86_64-apple-darwin23)]
+        ignore line: [	compiled by GNU C version 15.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed"]
+        ignore line: [ignoring nonexistent directory "/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/../../../../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../x86_64-apple-darwin23/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/Library/Frameworks"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/x86_64-apple-darwin23]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../../../../include/c++/15/backward]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include]
+        ignore line: [ /usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/include-fixed]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: d4a53878e929cc7c8dcf61b46c98fa7c]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/']
+        ignore line: [ as -arch x86_64 -v -mmacosx-version-min=14.0 -mllvm -x86-pad-for-align=false -force_cpusubtype_ALL -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s]
+        ignore line: [Apple clang version 15.0.0 (clang-1500.3.9.4)]
+        ignore line: [Target: x86_64-apple-darwin23.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1as -triple x86_64-apple-macosx14.0.0 -filetype obj -main-file-name ccEwVhiD.s -target-cpu penryn -fdebug-compilation-dir=/Users/viktor.torgunakov/Eqvilent/test-tasks/yauhen_krupiankou/final/event_bus/build/CMakeFiles/CMakeScratch/TryCompile-kIEK83 -dwarf-debug-producer "Apple clang version 15.0.0 (clang-1500.3.9.4)" -dwarf-version=4 -mrelocation-model pic --mrelax-relocations -mllvm -x86-pad-for-align=false -mllvm -disable-aligned-alloc-awareness=1 -o CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o /var/folders/jn/cq31ptv91lq9xnk6s5jbddr80000gn/T//ccEwVhiD.s]
+        ignore line: [COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/]
+        ignore line: [LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mmacosx-version-min=14.0.0'  '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_4f2f4]
+        ignore line: [/usr/local/Cellar/cmake/3.30.2/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f2f4.dir/link.txt --verbose=1]
+        ignore line: [/usr/local/bin/g++-15  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -Wl -search_paths_first -Wl -headerpad_max_install_names  -v -Wl -v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_4f2f4]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/local/bin/g++-15]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/lto-wrapper]
+        ignore line: [Target: x86_64-apple-darwin23]
+        ignore line: [Configured with: ../configure --prefix=/usr/local/opt/gcc --libdir=/usr/local/opt/gcc/lib/gcc/current --disable-nls --enable-checking=release --with-gcc-major-version-only --enable-languages=c c++ objc obj-c++ fortran m2 --program-suffix=-15 --with-gmp=/usr/local/opt/gmp --with-mpfr=/usr/local/opt/mpfr --with-mpc=/usr/local/opt/libmpc --with-isl=/usr/local/opt/isl --with-zstd=/usr/local/opt/zstd --with-pkgversion='Homebrew GCC 15.2.0' --with-bugurl=https://github.com/Homebrew/homebrew-core/issues --with-system-zlib --build=x86_64-apple-darwin23 --with-sysroot=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (Homebrew GCC 15.2.0) ]
+        ignore line: [COMPILER_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/]
+        ignore line: [LIBRARY_PATH=/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/:/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../../]
+        ignore line: [COLLECT_GCC_OPTIONS='-isysroot' '/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk' '-v' '-o' 'cmTC_4f2f4' '-mmacosx-version-min=14.0.0' '-asm_macosx_version_min=14.0' '-nodefaultexport' '-shared-libgcc' '-mtune=core2' '-dumpdir' 'cmTC_4f2f4.']
+        link line: [ /usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2 -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_4f2f4 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lgcc_s.1.1 -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+          arg [/usr/local/Cellar/gcc/15.2.0/bin/../libexec/gcc/x86_64-apple-darwin23/15/collect2] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [x86_64] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk] ==> ignore
+          arg [-macos_version_min] ==> ignore
+          arg [14.0.0] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_4f2f4] ==> ignore
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc]
+          arg [-L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..] ==> dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..]
+          arg [-lemutls_w] ==> lib [emutls_w]
+          arg [-lheapt_w] ==> lib [heapt_w]
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lgcc_s.1.1] ==> lib [gcc_s.1.1]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lSystem] ==> lib [System]
+          arg [-no_compact_unwind] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [@loader_path] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current] ==> ignore
+        ignore line: [collect2 version 15.2.0]
+        ignore line: [/usr/bin/ld -demangle -dynamic -arch x86_64 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk -macos_version_min 14.0.0 -o cmTC_4f2f4 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15 -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc -L/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../.. -lemutls_w -lheapt_w -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_4f2f4.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lgcc_s.1.1 -lgcc -lSystem -no_compact_unwind -rpath @loader_path -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15 -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc -rpath /usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        linker tool for 'CXX': /usr/bin/ld
+        Library search paths: [;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        Framework search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        remove lib [System]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/bin/../lib/gcc/current/gcc/x86_64-apple-darwin23/15/../../..] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc]
+        collapse library dir [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current] ==> [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        collapse framework dir [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+        implicit libs: [emutls_w;heapt_w;stdc++;gcc_s.1.1;gcc]
+        implicit objs: []
+        implicit dirs: [/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc/x86_64-apple-darwin23/15;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current/gcc;/usr/local/Cellar/gcc/15.2.0/lib/gcc/current;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/usr/lib/swift]
+        implicit fwks: [/Library/Developer/CommandLineTools/SDKs/MacOSX14.4.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/usr/local/Cellar/cmake/3.30.2/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "/usr/bin/ld" "-v"
+      @(#)PROGRAM:ld PROJECT:ld-1053.12
+      BUILD 15:44:24 Feb  3 2024
+      configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+      will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m armv7em
+      LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
+      TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.3.2.2)
+...

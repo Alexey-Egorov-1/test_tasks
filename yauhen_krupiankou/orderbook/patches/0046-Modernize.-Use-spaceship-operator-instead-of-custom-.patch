@@ -1,0 +1,59 @@
+From e657f13582cdb6781acc70be86a3ec1dde519523 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sun, 14 Dec 2025 15:28:01 +0100
+Subject: [PATCH 46/49] Modernize. Use spaceship operator instead of custom
+ pxCmp function
+
+---
+ src/bybit/bookbuilder.cpp |  5 +++--
+ src/bybit/bookbuilder.hpp | 11 -----------
+ 2 files changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/src/bybit/bookbuilder.cpp b/src/bybit/bookbuilder.cpp
+index 715d313..2834713 100644
+--- a/src/bybit/bookbuilder.cpp
++++ b/src/bybit/bookbuilder.cpp
+@@ -1,6 +1,7 @@
+ #include "bookbuilder.hpp"
+ 
+ #include <cmath>
++#include <compare>
+ 
+ namespace bybit {
+ 
+@@ -24,8 +25,8 @@ void Bookbuilder::applyDelta(Side side, double px, double amt, bool remove)
+         if (lvl.empty()) {
+             continue;
+         }
+-        // +1 if existing level better than 'px', 0 if same, -1 if existing level is worse than 'px'
+-        const int px_cmp = (side == Side::Buy) ? pxCmp(lvl.px, px) : pxCmp(px, lvl.px);
++        // >0 if existing level better than 'px', 0 if same, <0 if existing level is worse than 'px'
++        const std::partial_ordering px_cmp = (side == Side::Buy) ? lvl.px <=> px : px <=> lvl.px;
+ 
+         if (px_cmp == 0) { // existing level is at price 'px'; shift the rest of the book up (and clear out last level)
+             lvl.px = px;
+diff --git a/src/bybit/bookbuilder.hpp b/src/bybit/bookbuilder.hpp
+index e74b9c3..b9d201f 100644
+--- a/src/bybit/bookbuilder.hpp
++++ b/src/bybit/bookbuilder.hpp
+@@ -19,17 +19,6 @@ public:
+     void applyDelta(Side side, double px, double amt, bool remove);
+ 
+ private:
+-    static inline int pxCmp(double left, double right)
+-    {
+-        if (left > right) {
+-            return 1;
+-        } else if (left == right) {
+-            return 0;
+-        } else {
+-            return -1;
+-        }
+-    }
+-
+     Book<BYBIT_DEPTH>* book;
+ };
+ 
+-- 
+2.48.1.windows.1
+

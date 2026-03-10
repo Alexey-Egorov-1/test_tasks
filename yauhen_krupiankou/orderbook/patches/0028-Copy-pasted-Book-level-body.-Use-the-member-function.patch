@@ -1,0 +1,34 @@
+From ce4866ad97ea184e8a29d5d5631aa094cbd0a04f Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 02:20:02 +0100
+Subject: [PATCH 28/49] Copy-pasted Book::level() body. Use the member function
+ instead.
+
+---
+ src/book.hpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index bbda139..f76eed0 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -54,14 +54,14 @@ public:
+     void deleteLevel(Side side, size_t lvlIdx)
+     {
+         shiftLevels(side, lvlIdx + 1, lvlIdx, depth() - lvlIdx - 1);
+-        auto& last_level = side == Buy ? bidLevelsArr[depth() - 1] : askLevelsArr[depth() - 1];
++        auto& last_level = level(side, depth() - 1);
+         last_level.clear();
+     }
+ 
+     void insertLevel(Side side, size_t lvlIdx, double px, double amt)
+     {
+         shiftLevels(side, lvlIdx, lvlIdx + 1, depth() - lvlIdx - 1);
+-        auto& lvl = side == Buy ? bidLevelsArr[lvlIdx] : askLevelsArr[lvlIdx];
++        auto& lvl = level(side, lvlIdx);
+         lvl.px = px;
+         lvl.amt = amt;
+     }
+-- 
+2.48.1.windows.1
+

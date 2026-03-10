@@ -1,0 +1,41 @@
+Eugene is Yes, /mid/sen level candidate/
+ордербук:
+критикал: 70% нашел
+ворнингс: 32%
+2 доп балла еще взял.
+
+момент на который стоит обратить внимание по заданию:
+I had a good laugh, thanks. I once had a somewhat similar code review in a company. The code base was purchased without technical due dilligence (hard to believe, I know), it was much larger, and it was in Digital Signal Processing domain. It was written by non-programmers with great ideas in Swift and rewritten by them in C++ with all the possible mistakes on logical, language and domain levels. I fixed it in several months, but the best thing I did later is I threw it away and rewrote it faster with much better functionality and performance. (edited) 
+
+In general, I like the solution.
+The code compiles, tests run successfully.
+Advantages:
+
+Uses std::shared_ptr + factory to work with the class because std::mutex isn't copyable or movable. As he need a pointer to the class also when unsubscribing, he uses std::enable_shared_from_this<SyncEventBus> to make it in a safe way
+Implements RAII unsubscription mechanism
+Build system with CMake is provided, compiles without problems. However, it would be better if he provides a docker container
+Uses std::flat_map instead of std:unordered_map to store different groups of callbacks (based on the Event type), provided motivation for that
+The solution definitely doesn't look like smth. ChatGPT-generated, comments are quite clear and helpful
+The solution implemented correctly in terms of thread safety
+
+
+Disadvantages:
+
+Catches exception here but uses assert that is ignored in release build
+try {
+                unsubscribe_fn_();
+            } catch (const std::exception& e) {
+                assert(false && "unsubscribe_fn_ threw!");
+                // std::cerr << "Exception in unsubscribe: " << e.what() << '\n';
+            } catch (...) {
+                assert(false && "unsubscribe_fn_ threw unknown exception!");
+            }
+Copies of the whole Event vector for a particular event type on each publish call. It's not the most efficient approach
+I also didn't get the point of using constuctor key here, I think it's an overcomplication
+[[nodiscard]] inline std::shared_ptr<SyncEventBus> makeSyncBus() {
+    return std::make_shared<SyncEventBus>(SyncPrivateConstructorKey{});
+}
+
+[[nodiscard]] inline std::shared_ptr<AsyncEventBus> makeAsyncBus() {
+    return std::make_shared<AsyncEventBus>(AsyncPrivateConstructorKey{});
+}

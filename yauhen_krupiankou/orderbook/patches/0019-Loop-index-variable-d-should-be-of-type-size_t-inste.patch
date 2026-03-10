@@ -1,0 +1,26 @@
+From a53255151bd6e6fecae5866cc74bfdb3d0e34dc8 Mon Sep 17 00:00:00 2001
+From: "Yauhen Krupiankou" <jjj.bo.2.71@gmail.com>
+Date: Sat, 13 Dec 2025 00:59:53 +0100
+Subject: [PATCH 19/49] Loop index variable 'd' should be of type 'size_t'
+ instead of 'int'
+
+---
+ src/book.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/book.hpp b/src/book.hpp
+index 4f4dc10..5365796 100644
+--- a/src/book.hpp
++++ b/src/book.hpp
+@@ -34,7 +34,7 @@ class Book {
+ public:
+     constexpr void clear()
+     {
+-        for (int d = 0; d < depth(); ++d) {
++        for (size_t d = 0; d < depth(); ++d) {
+             bidLevelsArr[d].clear();
+             askLevelsArr[d].clear();
+         }
+-- 
+2.48.1.windows.1
+
